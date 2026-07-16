@@ -1,0 +1,251 @@
+# Dependencies
+node_modules
+bower_components
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Build outputs
+dist
+dist-ssr
+build
+bundle
+*.local
+
+# Logs
+logs
+log
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+patch_output.log
+gemini-debug.log
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env~
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+gha-creds-*.json
+
+# Testing
+coverage
+*.lcov
+.nyc_output
+.cache
+junit.xml
+.integration-tests/
+.perf-tests/
+evals/logs/
+**/.playwright-screenshots
+
+# Temporary files
+*.tmp
+*.temp
+.temp
+.tmp
+temp_agents/
+tmp/
+temp/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# TypeScript
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional stylelint cache
+.stylelintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test
+
+# Turbo
+.turbo
+
+#开发态vite
+vite.config.dev.js
+
+# Vercel
+.vercel
+.docker
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+dump.rdb
+
+# Backup files
+*.bak
+*.backup
+
+.bun
+.pnpm
+.deno
+
+/core.*
+
+.gitconfig
+
+# AI CLI tools
+.kimi/
+.claude/
+.gemini/
+.gemini-clipboard/
+.cursor/
+.copilot/
+.codeium/
+.tabnine/
+.agent/
+.opencode/
+.aider/
+.continue/
+.cody/
+.sourcegraph/
+.windsurf/
+.kimi
+.claude
+.gemini
+.gemini-clipboard
+.cursor
+.copilot
+.codeium
+.tabnine
+.agent
+.opencode
+.aider
+.continue
+.cody
+.sourcegraph
+.windsurf
+
+# AI ignore files
+.kimiignore
+.claudeignore
+.geminiignore
+.cursorignore
+.copilotignore
+.aiderignore
+.opencodeignore
+
+# AI rules/config files
+.cursorrules
+.kimirc
+.aider*
+.genkit
+config/.cache
+config/copilot/.cache/
+workspace
+conductor/
+
+# Browser automation and testing
+.agent-browser/
+playwright-report/
+playwright/.cache/
+test-results/
+.playwright/
+browser-use/
+playwright-state/
+*.download
+.browser-cache/
+.agent-browser
+playwright-report
+playwright/.cache
+test-results
+.playwright
+browser-use
+playwright-state
+.browser-cache
+
+# Browser agent artifacts (take_snapshot / take_screenshot / traces / screencasts).
+# These should land under /tmp; ignore in-repo copies as a safety net.
+screenshots/
+snapshots/
+traces/
+screencasts/
+**/browser-agent/
+*.screenshot.png
+*.snapshot.json
+
+
+bun.lock
+
+# Cloudflare local state and secrets
+.wrangler/
+.dev.vars
+
+# Platform managed ignores
+
+# Environment variables
+.env.*.local
+
+# Dependencies
+node_modules/
+bun.lockb
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# IDE
+.vscode/
+.idea/
+
+# Testing & coverage
+coverage/
+.nyc_output/
+
+# Temporary files & caches
+.bun/
+.cache/
+.npm/
+.turbo/
+.vercel/
+
+# Platform metadata
+.amaster/

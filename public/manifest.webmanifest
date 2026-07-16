@@ -1,0 +1,20 @@
+{
+  "name": "声跃奇境",
+  "short_name": "声跃奇境",
+  "description": "用声音控制跳跃高度的横版冒险游戏",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0d1426",
+  "theme_color": "#0d1426",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

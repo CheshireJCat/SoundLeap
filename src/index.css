@@ -1,0 +1,353 @@
+@import "@fontsource-variable/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[data-role="main-layout"] {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100svh;
+}
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217 91% 60%;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 213 31% 91%;
+
+    --card: 224 71% 6%;
+    --card-foreground: 213 31% 91%;
+
+    --popover: 224 71% 6%;
+    --popover-foreground: 213 31% 91%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 47% 11%;
+    --secondary-foreground: 213 31% 91%;
+
+    --muted: 223 47% 11%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 216 34% 17%;
+    --input: 216 34% 17%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 224 71% 4%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 11%;
+    --sidebar-accent-foreground: 213 31% 91%;
+    --sidebar-border: 216 34% 17%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .gradient-primary {
+    @apply bg-gradient-to-r from-primary to-primary/80;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.2s ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tts-speaking-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes tts-speaking-glow {
+  0% {
+    transform: translateX(-10%) scaleX(0.9);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(180%) scaleX(1.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(320%) scaleX(0.95);
+    opacity: 0.35;
+  }
+}
+
+@keyframes tts-speaking-wave {
+  0%,
+  100% {
+    transform: translateY(-50%) scaleX(0.9) scaleY(0.72);
+    opacity: 0.68;
+    filter: saturate(1);
+  }
+  50% {
+    transform: translateY(-50%) scaleX(1.22) scaleY(1.34);
+    opacity: 0.98;
+    filter: saturate(1.24);
+  }
+}
+
+@keyframes tts-speaking-wave-core {
+  0%,
+  100% {
+    transform: translateY(-50%) scaleX(0.82);
+    opacity: 0.52;
+  }
+  50% {
+    transform: translateY(-50%) scaleX(1.32);
+    opacity: 0.95;
+  }
+}
+
+@keyframes tts-speaking-bloom {
+  0%,
+  100% {
+    transform: translateY(-50%) scaleX(0.84) scaleY(0.76);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateY(-50%) scaleX(1.28) scaleY(1.22);
+    opacity: 0.86;
+  }
+}
+
+@keyframes tts-connecting-wave {
+  0%,
+  100% {
+    transform: translateY(-50%) scaleX(0.82) scaleY(0.66);
+    opacity: 0.56;
+  }
+  50% {
+    transform: translateY(-50%) scaleX(1.08) scaleY(1.02);
+    opacity: 0.88;
+  }
+}
+
+@keyframes tts-connecting-core {
+  0%,
+  100% {
+    transform: translateY(-50%) scaleX(0.76);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translateY(-50%) scaleX(1.08);
+    opacity: 0.74;
+  }
+}
+
+@keyframes tts-connecting-bloom {
+  0%,
+  100% {
+    transform: translateY(-50%) scaleX(0.8) scaleY(0.74);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translateY(-50%) scaleX(1.12) scaleY(1.04);
+    opacity: 0.56;
+  }
+}
+
+@keyframes tts-connecting-bars {
+  0%,
+  100% {
+    transform: scaleY(0.72);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(0.98);
+    opacity: 0.85;
+  }
+}
+
+@keyframes tts-speaking-bars {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1.25);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-tts-speaking-shift {
+    animation: tts-speaking-shift 3.2s ease-in-out infinite;
+  }
+
+  .animate-tts-speaking-glow {
+    animation: tts-speaking-glow 1.9s ease-in-out infinite;
+  }
+
+  .animate-tts-speaking-wave {
+    animation: tts-speaking-wave 1.8s ease-in-out infinite;
+  }
+
+  .animate-tts-connecting-wave {
+    animation: tts-connecting-wave 1.4s ease-in-out infinite;
+  }
+
+  .animate-tts-connecting-core {
+    animation: tts-connecting-core 1.2s ease-in-out infinite;
+  }
+
+  .animate-tts-connecting-bloom {
+    animation: tts-connecting-bloom 1.4s ease-in-out infinite;
+  }
+
+  .animate-tts-connecting-bars {
+    transform-origin: center;
+    animation: tts-connecting-bars 1.05s ease-in-out infinite;
+  }
+
+  .animate-tts-speaking-wave-core {
+    animation: tts-speaking-wave-core 1.45s ease-in-out infinite;
+  }
+
+  .animate-tts-speaking-bloom {
+    animation: tts-speaking-bloom 1.8s ease-in-out infinite;
+  }
+
+  .animate-tts-speaking-bars {
+    transform-origin: center;
+    animation: tts-speaking-bars 0.95s ease-in-out infinite;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  background-color: transparent;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(150, 150, 150, 0.1);
+  border-radius: 3px;
+}

@@ -1,0 +1,3 @@
+# Copy this file to .dev.vars for local Pages Functions development.
+# Generate a value with: openssl rand -base64 32
+SCORE_SIGNING_SECRET=replace-with-a-long-random-secret
