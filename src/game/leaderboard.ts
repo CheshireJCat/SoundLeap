@@ -74,20 +74,28 @@ export const saveLocalPlayerProfile = (profile: LocalPlayerProfile) => {
   }
 };
 
-const normalizeEntry = (entry: LeaderboardEntry): LeaderboardEntry => ({
+const normalizeEntry = (
+  entry: LeaderboardEntry,
+  anonymousName = "Anonymous",
+): LeaderboardEntry => ({
   ...entry,
-  display_name: sanitizePlayerName(String(entry.display_name || "无名旅人")),
+  display_name: sanitizePlayerName(String(entry.display_name || anonymousName)),
   score: Math.max(0, Math.floor(Number(entry.score) || 0)),
   stage: Math.max(0, Math.floor(Number(entry.stage) || 0)),
 });
 
-export const fetchLeaderboard = async (playerKey?: string) => {
+export const fetchLeaderboard = async (
+  playerKey?: string,
+  anonymousName?: string,
+) => {
   const result = await postJson<{
     items: LeaderboardEntry[];
   }>("/api/list-endless-leaderboard", {
     player_key: playerKey,
   });
-  return result.items.map(normalizeEntry).slice(0, 50);
+  return result.items
+    .map((entry) => normalizeEntry(entry, anonymousName))
+    .slice(0, 50);
 };
 
 export const startEndlessRun = async (profile: LocalPlayerProfile) => {
@@ -100,6 +108,7 @@ export const submitLeaderboardScore = async (
   displayName: string,
   ticket: string,
   scoreEvents: ScoreProofEvent[],
+  anonymousName?: string,
 ) => {
   const safeName = sanitizePlayerName(displayName);
   if (!safeName) throw new Error("请输入 1 至 16 个字的名字");
@@ -112,5 +121,5 @@ export const submitLeaderboardScore = async (
       events: encodeScoreProof(scoreEvents),
     },
   );
-  return normalizeEntry(result.entry);
+  return normalizeEntry(result.entry, anonymousName);
 };

@@ -1,5 +1,7 @@
 import Phaser from "phaser/dist/phaser-arcade-physics";
 import { createEndlessLevel } from "./endless";
+import type { Language } from "@/i18n/config";
+import { localizeLevel } from "@/i18n/game";
 import type {
   EnemyKind,
   LevelSpec,
@@ -38,6 +40,7 @@ export interface RunnerCallbacks {
 
 export interface RunnerOptions {
   initialHealth?: number;
+  language?: Language;
 }
 
 interface PatrollingEnemy extends Phaser.Physics.Arcade.Sprite {
@@ -81,6 +84,7 @@ class VoiceRunnerScene extends Phaser.Scene {
   private readonly controls: RunnerControls;
   private readonly callbacks: RunnerCallbacks;
   private readonly isEndless: boolean;
+  private readonly language: Language;
   private activeLevel: LevelSpec;
   private sky!: Phaser.GameObjects.Graphics;
   private player!: Phaser.Physics.Arcade.Sprite;
@@ -124,6 +128,7 @@ class VoiceRunnerScene extends Phaser.Scene {
     this.controls = controls;
     this.callbacks = callbacks;
     this.isEndless = level.endlessStage !== undefined;
+    this.language = options.language ?? "zh-CN";
     this.currentStage = level.endlessStage ?? 0;
     this.currentSegmentEnd = level.worldWidth;
     this.generatedEnd = level.worldWidth;
@@ -1024,7 +1029,10 @@ class VoiceRunnerScene extends Phaser.Scene {
   }
 
   private appendEndlessSegment() {
-    const level = createEndlessLevel(this.nextStageToGenerate);
+    const level = localizeLevel(
+      createEndlessLevel(this.nextStageToGenerate),
+      this.language,
+    );
     const segment = this.createSegmentContent(level, this.generatedEnd, false);
     this.streamSegments.push(segment);
     this.generatedEnd = segment.endX;
@@ -1182,7 +1190,7 @@ class VoiceRunnerScene extends Phaser.Scene {
       const eyebrow = this.add
         .text(startX + note.x, 392, note.eyebrow.toUpperCase(), {
           color: "#a8d6c9",
-          fontFamily: '"PingFang SC", sans-serif',
+          fontFamily: '"Inter Variable", "PingFang SC", sans-serif',
           fontSize: "13px",
           fontStyle: "bold",
           letterSpacing: 4,
@@ -1192,7 +1200,7 @@ class VoiceRunnerScene extends Phaser.Scene {
       const title = this.add
         .text(startX + note.x, 417, note.title, {
           color: "#fff0cf",
-          fontFamily: '"Kaiti SC", "STKaiti", serif',
+          fontFamily: '"Inter Variable", "Kaiti SC", "STKaiti", serif',
           fontSize: "27px",
           fontStyle: "bold",
         })

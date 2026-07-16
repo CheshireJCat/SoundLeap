@@ -4,6 +4,7 @@ import {
   Check,
   CircleDollarSign,
   Infinity as InfinityIcon,
+  Languages,
   LoaderCircle,
   LockKeyhole,
   LogOut,
@@ -40,6 +41,9 @@ import {
   parseCampaignProgress,
   PROGRESS_STORAGE_KEY,
 } from "@/game/progress";
+import { useI18n } from "@/i18n/I18nProvider";
+import { localizeLevel } from "@/i18n/game";
+import { localizeErrorMessage } from "@/i18n/translations";
 import "./VoiceGamePage.css";
 
 type MicStatus = "idle" | "requesting" | "active" | "denied";
@@ -47,7 +51,6 @@ type GameMode = "campaign" | "endless";
 type SubmitState = "idle" | "auto" | "submitting" | "success" | "error";
 
 const meterBars = Array.from({ length: 18 }, (_, index) => index);
-const scoreFormatter = new Intl.NumberFormat("zh-CN");
 
 const loadCampaignProgress = () => {
   if (typeof window === "undefined") return createDefaultProgress();
@@ -62,6 +65,7 @@ const loadCampaignProgress = () => {
 };
 
 const VoiceGamePage = () => {
+  const { formatNumber, language, t, toggleLanguage } = useI18n();
   const gameHostRef = useRef<HTMLDivElement>(null);
   const volumeRef = useRef(0);
   const manualInputRef = useRef(0);
@@ -108,10 +112,17 @@ const VoiceGamePage = () => {
 
   const level = useMemo(
     () =>
-      gameMode === "endless"
-        ? createEndlessLevel(endlessStage)
-        : LEVELS[levelIndex],
-    [endlessStage, gameMode, levelIndex],
+      localizeLevel(
+        gameMode === "endless"
+          ? createEndlessLevel(endlessStage)
+          : LEVELS[levelIndex],
+        language,
+      ),
+    [endlessStage, gameMode, language, levelIndex],
+  );
+  const localizedLevels = useMemo(
+    () => LEVELS.map((item) => localizeLevel(item, language)),
+    [language],
   );
   const themeId = level.themeId ?? level.id;
 
@@ -139,16 +150,21 @@ const VoiceGamePage = () => {
     setLeaderboardError("");
     try {
       setLeaderboard(
-        await fetchLeaderboard(playerProfileRef.current.playerKey),
+        await fetchLeaderboard(
+          playerProfileRef.current.playerKey,
+          t("leaderboard.anonymous"),
+        ),
       );
     } catch (error) {
       setLeaderboardError(
-        error instanceof Error ? error.message : "排行榜暂时无法连接",
+        error instanceof Error
+          ? localizeErrorMessage(error.message, language)
+          : t("error.leaderboardUnavailable"),
       );
     } finally {
       setLeaderboardLoading(false);
     }
-  }, []);
+  }, [language, t]);
 
   useEffect(() => {
     void refreshLeaderboard();
@@ -164,11 +180,12 @@ const VoiceGamePage = () => {
     async (name: string, finalScore: number, reachedStage: number) => {
       const safeName = sanitizePlayerName(name);
       const ticket = endlessRunTicketRef.current;
-      if (!ticket) throw new Error("本次挑战缺少计分凭证，请重新开始");
+      if (!ticket) throw new Error(t("error.missingTicket"));
       const entry = await submitLeaderboardScore(
         safeName,
         ticket,
         scoreProofEventsRef.current,
+        t("leaderboard.anonymous"),
       );
       const currentProfile = playerProfileRef.current;
       const nextProfile: LocalPlayerProfile = {
@@ -187,7 +204,7 @@ const VoiceGamePage = () => {
       await refreshLeaderboard();
       return entry;
     },
-    [persistProfile, refreshLeaderboard],
+    [persistProfile, refreshLeaderboard, t],
   );
 
   const stopMicrophone = useCallback(() => {
@@ -290,8 +307,10 @@ const VoiceGamePage = () => {
   useEffect(() => {
     const parent = gameHostRef.current;
     if (!parent) return;
-    const runnerLevel =
-      gameMode === "endless" ? createEndlessLevel(0) : LEVELS[levelIndex];
+    const runnerLevel = localizeLevel(
+      gameMode === "endless" ? createEndlessLevel(0) : LEVELS[levelIndex],
+      language,
+    );
     const recordScoreProofEvent = (
       type: ScoreProofEvent["type"],
       stage: number,
@@ -358,7 +377,7 @@ const VoiceGamePage = () => {
 
             if (currentProfile.name && needsLeaderboardSync) {
               setSubmitState("auto");
-              setSubmitMessage("新的最高分正在自动更新到榜单…");
+              setSubmitMessage(t("error.autoSyncing"));
               void syncLeaderboardRecord(
                 currentProfile.name,
                 finalScore,
@@ -366,14 +385,14 @@ const VoiceGamePage = () => {
               )
                 .then(() => {
                   setSubmitState("success");
-                  setSubmitMessage("新的最高分已经自动更新到榜单");
+                  setSubmitMessage(t("error.autoSuccess"));
                 })
                 .catch((error) => {
                   setSubmitState("error");
                   setSubmitMessage(
                     error instanceof Error
-                      ? error.message
-                      : "自动更新失败，可以点击我要上榜重试",
+                      ? localizeErrorMessage(error.message, language)
+                      : t("error.autoFailed"),
                   );
                 });
             } else {
@@ -408,13 +427,21 @@ const VoiceGamePage = () => {
           );
         },
       },
-      { initialHealth: healthRef.current },
+      { initialHealth: healthRef.current, language },
     );
     return () => {
       game.destroy(true);
       parent.replaceChildren();
     };
-  }, [gameMode, levelIndex, persistProfile, runKey, syncLeaderboardRecord]);
+  }, [
+    gameMode,
+    language,
+    levelIndex,
+    persistProfile,
+    runKey,
+    syncLeaderboardRecord,
+    t,
+  ]);
 
   const resetRunVitals = (resetScore = true) => {
     healthRef.current = RUNNER_MAX_HEALTH;
@@ -470,7 +497,9 @@ const VoiceGamePage = () => {
       setRunKey((current) => current + 1);
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : "挑战凭证获取失败，请稍后重试";
+        error instanceof Error
+          ? localizeErrorMessage(error.message, language)
+          : t("error.runStartFailed");
       setEndlessStartError(message);
       setSubmitState("error");
       setSubmitMessage(message);
@@ -526,19 +555,19 @@ const VoiceGamePage = () => {
   const submitFinalScore = async () => {
     if (scoreRef.current <= 0) {
       setSubmitState("error");
-      setSubmitMessage("至少获得 1 分才能上榜");
+      setSubmitMessage(t("error.scoreMinimum"));
       return;
     }
 
     const safeName = sanitizePlayerName(playerName);
     if (!safeName) {
       setSubmitState("error");
-      setSubmitMessage("请输入 1 至 16 个字的名字");
+      setSubmitMessage(t("error.nameInvalid"));
       return;
     }
 
     setSubmitState("submitting");
-    setSubmitMessage("正在把回声写入榜单…");
+    setSubmitMessage(t("error.submitting"));
     try {
       await syncLeaderboardRecord(
         safeName,
@@ -549,7 +578,9 @@ const VoiceGamePage = () => {
     } catch (error) {
       setSubmitState("error");
       setSubmitMessage(
-        error instanceof Error ? error.message : "提交失败，请稍后重试",
+        error instanceof Error
+          ? localizeErrorMessage(error.message, language)
+          : t("error.submitFailed"),
       );
     }
   };
@@ -565,19 +596,16 @@ const VoiceGamePage = () => {
 
   const microphoneLabel =
     micStatus === "active"
-      ? "声音已连接"
+      ? t("mic.connected")
       : micStatus === "requesting"
-        ? "正在唤醒麦克风"
+        ? t("mic.waking")
         : micStatus === "denied"
-          ? "麦克风未授权 · 可按空格或触摸"
-          : "等待声音";
+          ? t("mic.denied")
+          : t("mic.waiting");
 
   return (
     <>
-      <PageMeta
-        title="声跃奇境 · 声音操控横版冒险"
-        description="用声音控制跳跃高度，穿过三段会呼吸的奇境，并挑战无尽回声。"
-      />
+      <PageMeta title={t("meta.title")} description={t("meta.description")} />
       <div className={`voice-game-page level-tone-${themeId}`}>
         <div
           ref={gameHostRef}
@@ -592,7 +620,7 @@ const VoiceGamePage = () => {
             className="game-input-surface"
             role="button"
             tabIndex={-1}
-            aria-label="按住辅助跳跃"
+            aria-label={t("game.holdAssist")}
             onPointerDown={handlePointerDown}
             onPointerUp={releasePointer}
             onPointerCancel={releasePointer}
@@ -606,17 +634,21 @@ const VoiceGamePage = () => {
           >
             {gameMode !== "endless" && (
               <div className="hud-level">
-                <span className="hud-kicker">第 {level.id} 幕</span>
+                <span className="hud-kicker">
+                  {t("hud.act", { act: level.id })}
+                </span>
                 <strong>{level.name}</strong>
               </div>
             )}
             {gameMode !== "endless" && (
               <div
                 className="journey-progress"
-                aria-label={`旅程进度 ${Math.round(progress * 100)}%`}
+                aria-label={t("hud.journeyProgress", {
+                  progress: Math.round(progress * 100),
+                })}
               >
                 <div className="progress-caption">
-                  <span>旅程</span>
+                  <span>{t("hud.journey")}</span>
                   <span>{Math.round(progress * 100)}%</span>
                 </div>
                 <div className="progress-track">
@@ -625,20 +657,32 @@ const VoiceGamePage = () => {
               </div>
             )}
             <div className="hud-actions">
-              <span className="score-count" aria-label={`当前积分 ${score}`}>
+              <span
+                className="score-count"
+                aria-label={t("hud.currentScore", {
+                  score: formatNumber(score),
+                })}
+              >
                 <CircleDollarSign size={14} />
-                <b>{scoreFormatter.format(score)}</b>
+                <b>{formatNumber(score)}</b>
               </span>
               <span
                 key={damagePulse}
                 className={`health-status ${health < RUNNER_MAX_HEALTH ? "is-hurt" : ""}`}
                 aria-label={
                   gameMode === "endless"
-                    ? `当前护盾 ${health}/${RUNNER_MAX_HEALTH}`
-                    : `当前护盾 ${health}/${RUNNER_MAX_HEALTH}，剩余 ${lives} 条命`
+                    ? t("hud.currentShield", {
+                        health,
+                        maxHealth: RUNNER_MAX_HEALTH,
+                      })
+                    : t("hud.currentShieldLives", {
+                        health,
+                        maxHealth: RUNNER_MAX_HEALTH,
+                        lives,
+                      })
                 }
               >
-                <small>护盾</small>
+                <small>{t("hud.shield")}</small>
                 <span className="health-cells">
                   {Array.from({ length: RUNNER_MAX_HEALTH }, (_, index) => (
                     <i key={index} className={index < health ? "is-lit" : ""} />
@@ -648,14 +692,19 @@ const VoiceGamePage = () => {
               </span>
               <span
                 className="rune-count"
-                aria-label={`收集回声 ${runes.collected}/${runes.total}`}
+                aria-label={t("hud.echoes", {
+                  collected: runes.collected,
+                  total: runes.total,
+                })}
               >
                 <i /> {runes.collected}/{runes.total}
               </span>
               <button
                 type="button"
                 className="icon-button"
-                aria-label={phase === "paused" ? "继续游戏" : "暂停游戏"}
+                aria-label={
+                  phase === "paused" ? t("hud.resume") : t("hud.pause")
+                }
                 onClick={() =>
                   setPhase((current) =>
                     current === "paused" ? "playing" : "paused",
@@ -680,7 +729,9 @@ const VoiceGamePage = () => {
               <span>{microphoneLabel}</span>
               <div
                 className="voice-meter"
-                aria-label={`当前音量 ${Math.round(volume * 100)}%`}
+                aria-label={t("mic.volume", {
+                  volume: Math.round(volume * 100),
+                })}
               >
                 {meterBars.map((bar) => {
                   const threshold = bar / meterBars.length;
@@ -697,27 +748,54 @@ const VoiceGamePage = () => {
               </div>
             </div>
             {gameMode !== "endless" && (
-              <span className="input-hint">声音越响，跳得越高</span>
+              <span className="input-hint">{t("mic.hint")}</span>
             )}
           </div>
         )}
 
         {phase === "playing" && damagePulse > 0 && (
           <div key={damagePulse} className="damage-toast" role="status">
-            护盾受损 · 短暂无敌
+            {t("game.damage")}
           </div>
         )}
 
         {phase === "intro" && (
           <section className="opening-scene" aria-labelledby="game-title">
+            <div className="opening-utilities">
+              <button
+                type="button"
+                className="language-switch"
+                aria-label={
+                  language === "zh-CN"
+                    ? t("language.switchToEnglish")
+                    : t("language.switchToChinese")
+                }
+                title={
+                  language === "zh-CN"
+                    ? t("language.switchToEnglish")
+                    : t("language.switchToChinese")
+                }
+                onClick={toggleLanguage}
+              >
+                <Languages size={15} aria-hidden="true" />
+                <span>
+                  {language === "zh-CN"
+                    ? t("language.englishShort")
+                    : t("language.chineseShort")}
+                </span>
+              </button>
+              <p className="opening-accessibility">
+                {t("levels.progressNote")}
+              </p>
+            </div>
             <div className="title-lockup">
               <div className="sonic-sigil" aria-hidden="true">
                 <span />
                 <i />
               </div>
-              <p className="opening-kicker">一场用声音行走的横版冒险</p>
-              <h1 id="game-title">声跃奇境</h1>
-              <p className="opening-subtitle">把声音变成跃过世界的风</p>
+              <p className="opening-kicker">{t("opening.kicker")}</p>
+              <h1 id="game-title">{t("opening.title")}</h1>
+              <p className="opening-subtitle">{t("opening.subtitle")}</p>
               <div className="opening-actions">
                 <button
                   type="button"
@@ -726,10 +804,12 @@ const VoiceGamePage = () => {
                 >
                   <Volume2 size={19} />
                   {micStatus === "requesting"
-                    ? "正在聆听…"
+                    ? t("opening.listening")
                     : campaignProgress.unlockedLevel === 1
-                      ? "开始第一幕"
-                      : `继续第 ${campaignProgress.unlockedLevel} 幕`}
+                      ? t("opening.startFirst")
+                      : t("opening.continue", {
+                          act: campaignProgress.unlockedLevel,
+                        })}
                 </button>
                 <button
                   type="button"
@@ -744,10 +824,14 @@ const VoiceGamePage = () => {
                   )}
                   <span className="endless-action-copy">
                     <strong>
-                      {endlessStarting ? "正在准备挑战" : "无尽挑战"}
+                      {endlessStarting
+                        ? t("opening.preparing")
+                        : t("opening.endless")}
                     </strong>
                     <small>
-                      {endlessStarting ? "签发本局计分凭证" : "冲击排行榜"}
+                      {endlessStarting
+                        ? t("opening.issuing")
+                        : t("opening.rank")}
                     </small>
                   </span>
                   <span className="endless-action-go" aria-hidden="true">
@@ -755,9 +839,7 @@ const VoiceGamePage = () => {
                   </span>
                 </button>
               </div>
-              <p className="endless-intro-copy">
-                三幕无缝相接，速度逐段攀升。金币、回声与踩怪都会化为积分。
-              </p>
+              <p className="endless-intro-copy">{t("opening.endlessIntro")}</p>
               {endlessStartError && (
                 <p className="permission-note" role="status">
                   {endlessStartError}
@@ -765,25 +847,28 @@ const VoiceGamePage = () => {
               )}
               {micStatus === "denied" && (
                 <p className="permission-note">
-                  未获得麦克风权限。仍可按住空格键或触摸画面完成冒险。
+                  {t("opening.permissionDenied")}
                 </p>
               )}
             </div>
 
-            <aside className="leaderboard-panel" aria-label="无尽挑战排行榜">
+            <aside
+              className="leaderboard-panel"
+              aria-label={t("leaderboard.aria")}
+            >
               <div className="leaderboard-heading">
                 <span className="leaderboard-mark">
                   <Trophy size={17} />
                 </span>
                 <span>
                   <small>TOP 50</small>
-                  <strong>无尽回声榜</strong>
+                  <strong>{t("leaderboard.title")}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => void refreshLeaderboard()}
                   disabled={leaderboardLoading}
-                  aria-label="刷新排行榜"
+                  aria-label={t("leaderboard.refresh")}
                 >
                   <RotateCcw size={14} />
                 </button>
@@ -792,7 +877,7 @@ const VoiceGamePage = () => {
                 {leaderboardLoading && leaderboard.length === 0 && (
                   <div className="leaderboard-empty">
                     <LoaderCircle size={18} className="is-spinning" />
-                    正在聆听远方的回声
+                    {t("leaderboard.loading")}
                   </div>
                 )}
                 {!leaderboardLoading && leaderboardError && (
@@ -801,14 +886,14 @@ const VoiceGamePage = () => {
                     className="leaderboard-empty is-error"
                     onClick={() => void refreshLeaderboard()}
                   >
-                    {leaderboardError} · 点击重试
+                    {t("leaderboard.retry", { message: leaderboardError })}
                   </button>
                 )}
                 {!leaderboardLoading &&
                   !leaderboardError &&
                   leaderboard.length === 0 && (
                     <div className="leaderboard-empty">
-                      还没有回声留下名字，第一名正在等你
+                      {t("leaderboard.empty")}
                     </div>
                   )}
                 {leaderboard.map((entry, index) => (
@@ -822,20 +907,20 @@ const VoiceGamePage = () => {
                     <span className="leaderboard-name">
                       <strong>{entry.display_name}</strong>
                     </span>
-                    <b>{scoreFormatter.format(entry.score)}</b>
+                    <b>{formatNumber(entry.score)}</b>
                   </div>
                 ))}
               </div>
-              <p>每台设备保留一个名字 · 只记录最高分</p>
+              <p>{t("leaderboard.note")}</p>
             </aside>
 
-            <div className="level-select" aria-label="关卡选择">
+            <div className="level-select" aria-label={t("levels.aria")}>
               <div className="level-select-heading">
-                <strong>三幕旅程</strong>
-                <span>完成前一幕，即可唤醒下一段风景</span>
+                <strong>{t("levels.heading")}</strong>
+                <span>{t("levels.help")}</span>
               </div>
               <div className="level-path">
-                {LEVELS.map((item, index) => {
+                {localizedLevels.map((item, index) => {
                   const isUnlocked = item.id <= campaignProgress.unlockedLevel;
                   const isCompleted = campaignProgress.completedLevels.includes(
                     item.id,
@@ -845,10 +930,10 @@ const VoiceGamePage = () => {
                     !isCompleted &&
                     item.id === campaignProgress.unlockedLevel;
                   const statusLabel = isCompleted
-                    ? "已通过"
+                    ? t("levels.completed")
                     : isUnlocked
-                      ? "可挑战"
-                      : "未解锁";
+                      ? t("levels.available")
+                      : t("levels.locked");
 
                   return (
                     <button
@@ -856,7 +941,11 @@ const VoiceGamePage = () => {
                       type="button"
                       className={`level-card ${isCompleted ? "is-completed" : ""} ${isCurrent ? "is-current" : ""} ${!isUnlocked ? "is-locked" : ""}`}
                       disabled={!isUnlocked}
-                      aria-label={`第 ${item.id} 幕 ${item.name}，${statusLabel}`}
+                      aria-label={t("levels.itemAria", {
+                        act: item.id,
+                        name: item.name,
+                        status: statusLabel,
+                      })}
                       onClick={() => startLevel(index)}
                     >
                       <span className="level-card-number">0{item.id}</span>
@@ -879,20 +968,17 @@ const VoiceGamePage = () => {
                 })}
               </div>
             </div>
-            <p className="opening-accessibility">
-              进度保存在此设备 · 每条命有两格护盾
-            </p>
           </section>
         )}
 
         {phase === "paused" && (
           <section className="state-overlay" aria-labelledby="pause-title">
-            <p className="state-kicker">风停在这里</p>
-            <h2 id="pause-title">旅程已暂停</h2>
+            <p className="state-kicker">{t("pause.kicker")}</p>
+            <h2 id="pause-title">{t("pause.title")}</h2>
             <p>
               {gameMode === "endless"
-                ? `当前已获得 ${scoreFormatter.format(score)} 分。`
-                : "准备好时，让声音再次流动。"}
+                ? t("pause.endlessScore", { score: formatNumber(score) })
+                : t("pause.body")}
             </p>
             <div className="state-actions">
               <button
@@ -900,7 +986,7 @@ const VoiceGamePage = () => {
                 className="primary-action"
                 onClick={() => setPhase("playing")}
               >
-                <Play size={18} /> 继续前行
+                <Play size={18} /> {t("pause.resume")}
               </button>
               <button
                 type="button"
@@ -909,14 +995,16 @@ const VoiceGamePage = () => {
                 onClick={restartRun}
               >
                 <RotateCcw size={17} />
-                {gameMode === "endless" ? "重新开始挑战" : "重新开始本关"}
+                {gameMode === "endless"
+                  ? t("pause.restartEndless")
+                  : t("pause.restartLevel")}
               </button>
               <button
                 type="button"
                 className="secondary-action is-quiet"
                 onClick={exitToLevelSelect}
               >
-                <LogOut size={17} /> 退出到关卡选择
+                <LogOut size={17} /> {t("pause.exit")}
               </button>
             </div>
           </section>
@@ -927,19 +1015,23 @@ const VoiceGamePage = () => {
             className="state-overlay danger-state"
             aria-labelledby="fall-title"
           >
-            <p className="state-kicker">回声散开了</p>
-            <h2 id="fall-title">再听一次风</h2>
+            <p className="state-kicker">{t("dead.kicker")}</p>
+            <h2 id="fall-title">{t("dead.title")}</h2>
             <p>
               {lives > 0
-                ? `本条命的两格护盾已耗尽，还剩 ${lives} 次回响。本关获得 ${scoreFormatter.format(score)} 分。`
-                : "回声已耗尽，但旅程可以重新开始。"}
+                ? t("dead.withLives", {
+                    lives,
+                    score: formatNumber(score),
+                  })
+                : t("dead.noLives")}
             </p>
             <button
               type="button"
               className="primary-action"
               onClick={restartRun}
             >
-              <RotateCcw size={18} /> {lives > 0 ? "从此幕重来" : "重燃回声"}
+              <RotateCcw size={18} />{" "}
+              {lives > 0 ? t("dead.restartAct") : t("dead.rekindle")}
             </button>
           </section>
         )}
@@ -949,26 +1041,35 @@ const VoiceGamePage = () => {
             className="state-overlay endless-result-state"
             aria-labelledby="endless-result-title"
           >
-            <p className="state-kicker">无尽回声暂歇</p>
-            <h2 id="endless-result-title">风记住了这次奔跑</h2>
-            <div className="final-score" aria-label={`最终积分 ${score}`}>
+            <p className="state-kicker">{t("result.kicker")}</p>
+            <h2 id="endless-result-title">{t("result.title")}</h2>
+            <div
+              className="final-score"
+              aria-label={t("result.finalScore", {
+                score: formatNumber(score),
+              })}
+            >
               <small>FINAL SCORE</small>
-              <strong>{scoreFormatter.format(score)}</strong>
+              <strong>{formatNumber(score)}</strong>
               <span>
-                本机最高分 {scoreFormatter.format(playerProfile.bestScore)}
+                {t("result.best", {
+                  score: formatNumber(playerProfile.bestScore),
+                })}
               </span>
             </div>
 
             {showScoreForm && (
               <div className="score-submit-form">
-                <label htmlFor="leaderboard-name">留下你的名字</label>
+                <label htmlFor="leaderboard-name">
+                  {t("result.nameLabel")}
+                </label>
                 <div className="score-name-field">
                   <input
                     id="leaderboard-name"
                     value={playerName}
                     maxLength={16}
                     autoComplete="nickname"
-                    placeholder="1 至 16 个字"
+                    placeholder={t("result.namePlaceholder")}
                     onChange={(event) =>
                       setPlayerName(sanitizePlayerName(event.target.value))
                     }
@@ -989,7 +1090,7 @@ const VoiceGamePage = () => {
                   ) : (
                     <Trophy size={18} />
                   )}
-                  确认上榜
+                  {t("result.confirm")}
                 </button>
               </div>
             )}
@@ -1006,7 +1107,7 @@ const VoiceGamePage = () => {
                   type="button"
                   className={`primary-action ${score <= 0 ? "is-score-locked" : ""}`}
                   disabled={score <= 0}
-                  title={score <= 0 ? "至少获得 1 分才能上榜" : undefined}
+                  title={score <= 0 ? t("result.needScore") : undefined}
                   onClick={() => {
                     setShowScoreForm(true);
                     setSubmitState("idle");
@@ -1014,7 +1115,7 @@ const VoiceGamePage = () => {
                   }}
                 >
                   <Trophy size={18} />
-                  {score <= 0 ? "至少获得 1 分才能上榜" : "我要上榜"}
+                  {score <= 0 ? t("result.needScore") : t("result.join")}
                 </button>
               )}
               <button
@@ -1028,14 +1129,14 @@ const VoiceGamePage = () => {
                 ) : (
                   <RotateCcw size={17} />
                 )}
-                {endlessStarting ? "正在准备新挑战" : "再来一次"}
+                {endlessStarting ? t("result.preparing") : t("result.retry")}
               </button>
               <button
                 type="button"
                 className="secondary-action is-quiet"
                 onClick={exitToLevelSelect}
               >
-                <LogOut size={17} /> 返回关卡选择
+                <LogOut size={17} /> {t("result.back")}
               </button>
             </div>
           </section>
@@ -1046,11 +1147,17 @@ const VoiceGamePage = () => {
             className="state-overlay completion-state"
             aria-labelledby="complete-title"
           >
-            <p className="state-kicker">第 {level.id} 幕完成</p>
-            <h2 id="complete-title">{level.name} 已在身后</h2>
+            <p className="state-kicker">
+              {t("complete.kicker", { act: level.id })}
+            </p>
+            <h2 id="complete-title">
+              {t("complete.title", { name: level.name })}
+            </h2>
             <p>
-              收集 {runes.collected} 枚回声，本幕获得{" "}
-              {scoreFormatter.format(score)} 分。前方的风更急了。
+              {t("complete.body", {
+                echoes: runes.collected,
+                score: formatNumber(score),
+              })}
             </p>
             <div className="state-actions">
               <button
@@ -1058,14 +1165,14 @@ const VoiceGamePage = () => {
                 className="primary-action"
                 onClick={goToNextLevel}
               >
-                进入下一幕 <span aria-hidden="true">→</span>
+                {t("complete.next")} <span aria-hidden="true">→</span>
               </button>
               <button
                 type="button"
                 className="secondary-action is-quiet"
                 onClick={exitToLevelSelect}
               >
-                返回关卡选择
+                {t("complete.back")}
               </button>
             </div>
           </section>
@@ -1076,26 +1183,23 @@ const VoiceGamePage = () => {
             className="state-overlay finale-state"
             aria-labelledby="finale-title"
           >
-            <p className="state-kicker">三幕终章</p>
-            <h2 id="finale-title">你让黎明听见了声音</h2>
-            <p>
-              从听风原野到星坠峡谷，每一次呼吸都铺成了路。本次旅程获得{" "}
-              {scoreFormatter.format(score)} 分。
-            </p>
+            <p className="state-kicker">{t("finale.kicker")}</p>
+            <h2 id="finale-title">{t("finale.title")}</h2>
+            <p>{t("finale.body", { score: formatNumber(score) })}</p>
             <div className="state-actions">
               <button
                 type="button"
                 className="primary-action"
                 onClick={startOver}
               >
-                <RotateCcw size={18} /> 从第一幕重游
+                <RotateCcw size={18} /> {t("finale.replay")}
               </button>
               <button
                 type="button"
                 className="secondary-action is-quiet"
                 onClick={exitToLevelSelect}
               >
-                返回关卡选择
+                {t("finale.back")}
               </button>
             </div>
           </section>

@@ -410,6 +410,54 @@
   );
 }
 
+.opening-utilities {
+  position: absolute;
+  z-index: 4;
+  top: 28px;
+  right: clamp(28px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.language-switch {
+  display: inline-flex;
+  min-width: 66px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  color: rgba(255, 240, 207, 0.76);
+  cursor: pointer;
+  border: 1px solid rgba(255, 240, 207, 0.2);
+  border-radius: 2px 12px 2px 12px;
+  background: rgba(7, 13, 27, 0.5);
+  box-shadow: 0 10px 30px rgba(1, 5, 16, 0.18);
+  backdrop-filter: blur(12px);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.language-switch:hover,
+.language-switch:focus-visible {
+  color: var(--ink);
+  border-color: var(--moon);
+  outline: none;
+  background: var(--moon);
+  transform: translateY(-2px);
+}
+
+.language-switch:active {
+  transform: translateY(0) scale(0.97);
+}
+
 .title-lockup {
   width: min(600px, 50vw);
   animation: title-enter 880ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -1062,13 +1110,51 @@ button.leaderboard-empty.is-error {
 }
 
 .opening-accessibility {
-  position: absolute;
-  right: 40px;
-  top: 32px;
   margin: 0;
   color: rgba(255, 240, 207, 0.4);
   font-size: 10px;
   letter-spacing: 0.08em;
+}
+
+html[lang="en"] .voice-game-page {
+  font-family: "Inter Variable", Inter, sans-serif;
+}
+
+html[lang="en"] .title-lockup h1,
+html[lang="en"] .hud-level strong,
+html[lang="en"] .leaderboard-heading strong,
+html[lang="en"] .level-select-heading strong,
+html[lang="en"] .level-card-copy strong,
+html[lang="en"] .state-overlay h2,
+html[lang="en"] .final-score strong {
+  font-family: "Inter Variable", Inter, sans-serif;
+}
+
+html[lang="en"] .title-lockup h1 {
+  font-size: clamp(58px, 7vw, 96px);
+  letter-spacing: -0.055em;
+}
+
+html[lang="en"] .opening-kicker {
+  max-width: 530px;
+  letter-spacing: 0.18em;
+}
+
+html[lang="en"] .opening-subtitle {
+  max-width: 560px;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: clamp(17px, 1.65vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+html[lang="en"] .level-card-copy strong {
+  letter-spacing: -0.02em;
+}
+
+html[lang="en"] .state-overlay h2 {
+  max-width: 900px;
+  letter-spacing: -0.04em;
 }
 
 .state-overlay {
@@ -1499,6 +1585,11 @@ button.leaderboard-empty.is-error {
     padding: 28px;
   }
 
+  .opening-utilities {
+    top: 20px;
+    right: 22px;
+  }
+
   .title-lockup {
     width: min(90vw, 520px);
   }
@@ -1521,6 +1612,10 @@ button.leaderboard-empty.is-error {
 
   .title-lockup h1 {
     font-size: clamp(51px, 17vw, 80px);
+  }
+
+  html[lang="en"] .title-lockup h1 {
+    font-size: clamp(45px, 13vw, 68px);
   }
 
   .opening-subtitle {
