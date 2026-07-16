@@ -39,6 +39,11 @@ const routes: RouteConfig[] = [
     path: "/",
     Component: VoiceGamePage,
   },
+  {
+    name: "SoundLeap",
+    path: "/en",
+    Component: VoiceGamePage,
+  },
 ];
 
 export default routes;

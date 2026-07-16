@@ -3,7 +3,7 @@ import type { Language } from "./config";
 const zhCN = {
   "meta.title": "声跃奇境 · 声音操控横版冒险",
   "meta.description":
-    "用声音控制跳跃高度，穿过三段会呼吸的奇境，并挑战无尽回声。",
+    "免费在线游玩声跃奇境 SoundLeap：用声音大小控制跳跃高度，挑战三幕横版冒险与无尽排行榜。支持麦克风、空格键和触摸操作，音频仅在本地分析。",
   "language.switchToEnglish": "切换到英文",
   "language.switchToChinese": "切换到中文",
   "language.englishShort": "EN",
@@ -29,6 +29,8 @@ const zhCN = {
   "opening.kicker": "一场用声音行走的横版冒险",
   "opening.title": "声跃奇境",
   "opening.subtitle": "把声音变成跃过世界的风",
+  "opening.summary":
+    "免费在线游玩：轻声或大声控制跳跃，也可使用空格键和触摸操作。麦克风音频只在本地分析，不会上传或保存。",
   "opening.listening": "正在聆听…",
   "opening.startFirst": "开始第一幕",
   "opening.continue": "继续第 {act} 幕",
@@ -113,7 +115,7 @@ type TranslationParams = Record<string, string | number>;
 const en: Record<TranslationKey, string> = {
   "meta.title": "SoundLeap · A Voice-Powered Platform Adventure",
   "meta.description":
-    "Control every jump with your voice, cross three living realms, and chase the endless echo.",
+    "Play SoundLeap free online: control jump height with your voice, cross three platforming acts, and chase the endless leaderboard. Keyboard and touch controls are included, and microphone audio is analyzed locally.",
   "language.switchToEnglish": "Switch to English",
   "language.switchToChinese": "Switch to Chinese",
   "language.englishShort": "EN",
@@ -140,6 +142,8 @@ const en: Record<TranslationKey, string> = {
   "opening.kicker": "A SIDE-SCROLLING ADVENTURE WALKED BY VOICE",
   "opening.title": "SoundLeap",
   "opening.subtitle": "Turn your voice into wind beneath your feet",
+  "opening.summary":
+    "Play free online with voice, Space, or touch controls. Microphone audio is analyzed only on your device and is never uploaded or stored.",
   "opening.listening": "Listening…",
   "opening.startFirst": "Begin Act One",
   "opening.continue": "Continue Act {act}",

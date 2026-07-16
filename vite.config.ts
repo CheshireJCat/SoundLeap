@@ -7,6 +7,12 @@ import svgr from "vite-plugin-svgr";
 export default defineConfig({
   build: {
     cssMinify: "esbuild",
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        en: path.resolve(__dirname, "en/index.html"),
+      },
+    },
   },
   plugins: [
     react(),

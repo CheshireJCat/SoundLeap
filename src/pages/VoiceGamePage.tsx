@@ -605,7 +605,11 @@ const VoiceGamePage = () => {
 
   return (
     <>
-      <PageMeta title={t("meta.title")} description={t("meta.description")} />
+      <PageMeta
+        title={t("meta.title")}
+        description={t("meta.description")}
+        language={language}
+      />
       <div className={`voice-game-page level-tone-${themeId}`}>
         <div
           ref={gameHostRef}
@@ -614,6 +618,12 @@ const VoiceGamePage = () => {
         />
         <div className="game-vignette" aria-hidden="true" />
         <div className="game-grain" aria-hidden="true" />
+        <div
+          id="bottom-ad-slot"
+          className="bottom-ad-slot"
+          data-ad-placement="bottom-banner"
+          aria-hidden="true"
+        />
 
         {phase === "playing" && (
           <div
@@ -796,6 +806,7 @@ const VoiceGamePage = () => {
               <p className="opening-kicker">{t("opening.kicker")}</p>
               <h1 id="game-title">{t("opening.title")}</h1>
               <p className="opening-subtitle">{t("opening.subtitle")}</p>
+              <p className="opening-summary">{t("opening.summary")}</p>
               <div className="opening-actions">
                 <button
                   type="button"

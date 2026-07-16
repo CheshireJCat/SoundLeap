@@ -1,0 +1,17 @@
+# SoundLeap / 声跃奇境
+
+> SoundLeap is a free browser-based side-scrolling platform game where voice volume controls jump height. It also supports Space-key and touch controls. Microphone audio is analyzed locally and is never uploaded or stored.
+
+## Primary pages
+
+- [中文首页](https://toker.top/): 中文版游戏与三幕关卡入口
+- [English home](https://toker.top/en/): English game and campaign entry
+
+## Key facts
+
+- Free to play in a modern web browser
+- Three campaign acts plus a seamless endless challenge
+- Voice-volume, keyboard, and touch input
+- Anonymous Top 50 endless leaderboard
+- No account required
+- Microphone audio stays on the user's device

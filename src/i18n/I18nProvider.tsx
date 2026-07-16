@@ -30,22 +30,25 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 const detectLanguage = (): Language => {
   if (typeof window === "undefined") return DEFAULT_LANGUAGE;
 
+  if (/^\/en(?:\/|$)/i.test(window.location.pathname)) return "en";
+  if (window.location.pathname === "/") return "zh-CN";
+
   try {
     const storedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
     if (isLanguage(storedLanguage)) return storedLanguage;
   } catch {
-    // Language detection still works when storage is unavailable.
+    // Fall back to browser language when storage is unavailable.
   }
 
-  return window.navigator.languages.some((language) =>
-    language.toLowerCase().startsWith("zh"),
+  return window.navigator.languages.some((item) =>
+    item.toLowerCase().startsWith("zh"),
   )
     ? "zh-CN"
     : "en";
 };
 
 export const I18nProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>(detectLanguage);
+  const [language, setLanguageState] = useState<Language>(detectLanguage);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -56,9 +59,18 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [language]);
 
-  const toggleLanguage = useCallback(() => {
-    setLanguage((current) => (current === "zh-CN" ? "en" : "zh-CN"));
+  const setLanguage = useCallback((nextLanguage: Language) => {
+    const nextPath = nextLanguage === "en" ? "/en/" : "/";
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, "", nextPath);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+    setLanguageState(nextLanguage);
   }, []);
+
+  const toggleLanguage = useCallback(() => {
+    setLanguage(language === "zh-CN" ? "en" : "zh-CN");
+  }, [language, setLanguage]);
 
   const t = useCallback(
     (key: TranslationKey, params?: TranslationParams) =>
@@ -83,7 +95,7 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
       t,
       formatNumber,
     }),
-    [formatNumber, language, t, toggleLanguage],
+    [formatNumber, language, setLanguage, t, toggleLanguage],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
