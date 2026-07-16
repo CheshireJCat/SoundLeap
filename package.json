@@ -15,7 +15,8 @@
     "check": "npm run lint && npm run type-check && npm run build",
     "preview": "vite preview",
     "db:migrate:local": "wrangler d1 migrations apply soundleap --local",
-    "pages:dev": "npm run build && npm run db:migrate:local && wrangler pages dev dist"
+    "pages:dev": "npm run build && npm run db:migrate:local && wrangler pages dev dist",
+    "deploy": "npm run check && wrangler pages deploy dist --project-name soundleap --branch main"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",

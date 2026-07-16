@@ -21,19 +21,19 @@ soundleap
 npx wrangler d1 migrations apply soundleap --remote
 ```
 
-仓库中的 `wrangler.jsonc` 仅用于本地 D1，并故意不包含 `pages_build_output_dir`。如需从 CLI 部署，可参考 `wrangler.pages.example.jsonc` 创建独立生产配置，替换真实的 D1 `database_id` 后再部署。不要把本地占位 ID 当作生产数据库 ID。
+仓库中的 `wrangler.jsonc` 是 Pages 和本地开发共同使用的配置源，已绑定生产 D1。`wrangler pages dev` 仍会使用 `.wrangler/` 中的本地数据库；远程 migration 必须显式加上 `--remote`。
 
 ## 2. 创建 Pages 项目
 
 将 GitHub 仓库连接到 Cloudflare Pages，使用以下构建配置：
 
-| 配置 | 值 |
-| --- | --- |
-| Framework preset | Vite |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Root directory | `/` |
-| Node.js version | `22` |
+| 配置                   | 值              |
+| ---------------------- | --------------- |
+| Framework preset       | Vite            |
+| Build command          | `npm run build` |
+| Build output directory | `dist`          |
+| Root directory         | `/`             |
+| Node.js version        | `22`            |
 
 Pages 在没有顶层 `404.html` 时会自动按 SPA 方式回退到 `index.html`。`public/_routes.json` 将 Functions 调用限制在 `/api/*`，因此普通静态资源请求不会消耗 Functions 请求额度。
 

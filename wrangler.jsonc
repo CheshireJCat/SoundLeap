@@ -1,13 +1,14 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "soundleap-local",
+  "name": "soundleap",
   "compatibility_date": "2026-07-16",
+  "pages_build_output_dir": "./dist",
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "soundleap",
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
-    }
-  ]
+      "database_id": "170f8fc6-a6d9-4b62-b516-da43e05b3d1e",
+      "migrations_dir": "migrations",
+    },
+  ],
 }
