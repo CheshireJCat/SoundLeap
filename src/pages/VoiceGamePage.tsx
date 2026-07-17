@@ -851,6 +851,7 @@ const VoiceGamePage = () => {
                 </button>
               </div>
               <p className="endless-intro-copy">{t("opening.endlessIntro")}</p>
+              <p className="creation-note">{t("opening.creationNote")}</p>
               {endlessStartError && (
                 <p className="permission-note" role="status">
                   {endlessStartError}

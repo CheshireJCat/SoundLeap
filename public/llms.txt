@@ -15,3 +15,8 @@
 - Anonymous Top 50 endless leaderboard
 - No account required
 - Microphone audio stays on the user's device
+
+## Development workflow
+
+- Built with React, TypeScript, Phaser, and Cloudflare Pages
+- Prototyped and coded with AI assistance from ChatGPT, OpenAI Codex, and GPT

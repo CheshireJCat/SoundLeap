@@ -677,6 +677,15 @@
   letter-spacing: 0.04em;
 }
 
+.creation-note {
+  max-width: 540px;
+  margin: 7px 0 0;
+  color: rgba(255, 240, 207, 0.4);
+  font-size: 10px;
+  line-height: 1.65;
+  letter-spacing: 0.025em;
+}
+
 .primary-action {
   display: inline-flex;
   min-height: 50px;

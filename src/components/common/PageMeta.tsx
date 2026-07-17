@@ -45,6 +45,23 @@ export const PageMeta = ({
         gamePlatform: "Web browser",
         playMode: "SinglePlayer",
         genre: ["Platform game", "Runner game", "Voice-controlled game"],
+        keywords: isEnglish
+          ? [
+              "voice-controlled browser game",
+              "indie web game",
+              "ChatGPT",
+              "OpenAI Codex",
+              "GPT",
+              "AI-assisted coding",
+            ]
+          : [
+              "声音控制浏览器游戏",
+              "独立网页游戏",
+              "ChatGPT",
+              "OpenAI Codex",
+              "GPT",
+              "AI 辅助编码",
+            ],
         isAccessibleForFree: true,
         image: `${SITE_URL}/og-cover.png`,
         offers: {
