@@ -7,6 +7,18 @@
 - Cloudflare 部署说明：[`CLOUDFLARE_PAGES.md`](./CLOUDFLARE_PAGES.md)
 - English documentation: [`README-en.md`](./README-en.md)
 
+## 网站内容与游戏入口
+
+公开网站将可索引的原创内容与高交互游戏界面分开：
+
+- `/` 与 `/en/`：内容型首页，介绍核心机制、三幕旅程和隐私设计。
+- `/guide/*`：操作、声音控制、积分与排行榜指南。
+- `/levels/*`：三幕关卡的独立攻略。
+- `/about/`、`/privacy/`、`/contact/`：项目背景、隐私和反馈渠道。
+- `/play/` 与 `/en/play/`：独立游戏入口，设置为 `noindex`，不承载普通展示广告。
+
+`npm run build` 会在 Vite 构建后运行 `scripts/prerender-content-pages.mjs`，为中文和英文内容路由生成独立 HTML、canonical、hreflang、结构化数据和 sitemap。Cloudflare Pages 因此可以直接返回内容页，并对未知路径使用真实 `404.html`。
+
 ## 游戏特色
 
 - **声音决定跳跃高度**：轻声触发小跳，较大的声音触发更高跳跃。

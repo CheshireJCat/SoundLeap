@@ -5,8 +5,6 @@
   --mist: #a8d6c9;
   --ember: #f3b66d;
   --danger: #f0785f;
-  --bottom-ad-height: clamp(66px, 9vh, 96px);
-  --bottom-ad-gap: clamp(30px, 5vh, 54px);
   position: relative;
   width: 100%;
   height: 100%;
@@ -67,17 +65,6 @@
 .game-input-surface {
   z-index: 4;
   cursor: crosshair;
-}
-
-.bottom-ad-slot {
-  position: absolute;
-  z-index: 7;
-  bottom: max(10px, env(safe-area-inset-bottom));
-  left: 50%;
-  width: min(970px, calc(100% - 32px));
-  height: var(--bottom-ad-height);
-  pointer-events: none;
-  transform: translateX(-50%);
 }
 
 .game-hud {
@@ -456,6 +443,35 @@
     border-color 160ms ease,
     background 160ms ease,
     transform 160ms ease;
+}
+
+.game-site-return {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  color: rgba(255, 240, 207, 0.66);
+  border: 1px solid rgba(255, 240, 207, 0.16);
+  border-radius: 2px 12px 2px 12px;
+  background: rgba(7, 13, 27, 0.46);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.game-site-return:hover,
+.game-site-return:focus-visible {
+  color: var(--moon);
+  border-color: rgba(255, 240, 207, 0.4);
+  outline: none;
+  transform: translateY(-2px);
 }
 
 .language-switch:hover,
@@ -991,7 +1007,7 @@ button.leaderboard-empty.is-error {
 .level-select {
   position: absolute;
   right: clamp(28px, 5vw, 72px);
-  bottom: calc(var(--bottom-ad-height) + var(--bottom-ad-gap));
+  bottom: clamp(28px, 5vh, 56px);
   left: clamp(28px, 5vw, 72px);
   animation: level-path-enter 760ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -1589,7 +1605,7 @@ html[lang="en"] .state-overlay h2 {
 
   .level-select {
     right: 24px;
-    bottom: calc(var(--bottom-ad-height) + var(--bottom-ad-gap));
+    bottom: clamp(22px, 4vh, 42px);
     left: 24px;
   }
 
@@ -1663,7 +1679,7 @@ html[lang="en"] .state-overlay h2 {
     bottom: auto;
     left: auto;
     margin-top: 32px;
-    padding-bottom: calc(var(--bottom-ad-height) + 32px);
+    padding-bottom: 32px;
   }
 
   .leaderboard-panel {

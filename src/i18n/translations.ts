@@ -42,6 +42,7 @@ const zhCN = {
     "三幕无缝相接，速度逐段攀升。金币、回声与踩怪都会化为积分。",
   "opening.creationNote":
     "开发札记：使用 React 与 Phaser 构建，并通过 ChatGPT、OpenAI Codex、GPT 辅助的 AI 编码工作流完成原型和代码协作。",
+  "opening.backToSite": "返回网站",
   "opening.permissionDenied":
     "未获得麦克风权限。仍可按住空格键或触摸画面完成冒险。",
   "leaderboard.aria": "无尽挑战排行榜",
@@ -157,6 +158,7 @@ const en: Record<TranslationKey, string> = {
     "Three realms flow together as the pace rises. Coins, echoes, and enemy stomps all become points.",
   "opening.creationNote":
     "Development note: built with React and Phaser through an AI-assisted coding workflow using ChatGPT, OpenAI Codex, and GPT for prototyping and code collaboration.",
+  "opening.backToSite": "Back to site",
   "opening.permissionDenied":
     "Microphone access was not granted. Hold Space or touch the screen to keep playing.",
   "leaderboard.aria": "Endless challenge leaderboard",

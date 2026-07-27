@@ -1,13 +1,9 @@
 import React from "react";
-import {
-  Navigate,
-  Route,
-  BrowserRouter as Router,
-  Routes,
-} from "react-router-dom";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import Loading from "./components/common/Loading";
 import MainLayout from "./components/layout/MainLayout";
+import NotFoundPage from "./pages/NotFoundPage";
 import routes from "./routes";
 
 const App: React.FC = () => {
@@ -33,7 +29,7 @@ const App: React.FC = () => {
               }
             />
           ))}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
       <Toaster />

@@ -8,16 +8,34 @@ export const PageMeta = ({
   title,
   description,
   language,
+  path = "/",
+  pageType = "game",
+  indexable = true,
 }: {
   title: string;
   description: string;
   language: Language;
+  path?: string;
+  pageType?: "website" | "article" | "game";
+  indexable?: boolean;
 }) => {
   const isEnglish = language === "en";
-  const canonicalUrl = isEnglish ? `${SITE_URL}/en/` : `${SITE_URL}/`;
+  const normalizedPath =
+    path === "/"
+      ? "/"
+      : `${path.startsWith("/") ? path : `/${path}`}`.replace(/\/?$/, "/");
+  const localizedPath = isEnglish
+    ? normalizedPath === "/"
+      ? "/en/"
+      : `/en${normalizedPath}`
+    : normalizedPath;
+  const canonicalUrl = `${SITE_URL}${localizedPath}`;
+  const chineseUrl = `${SITE_URL}${normalizedPath}`;
+  const englishUrl = `${SITE_URL}${normalizedPath === "/" ? "/en/" : `/en${normalizedPath}`}`;
   const imageAlt = isEnglish
     ? "SoundLeap voice-powered platform adventure home screen"
     : "声跃奇境声音控制横版冒险游戏首页";
+  const webPageType = pageType === "article" ? "Article" : "WebPage";
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -29,62 +47,59 @@ export const PageMeta = ({
         alternateName: "声跃奇境",
         inLanguage: ["zh-CN", "en"],
       },
+      ...(pageType === "game" || pageType === "website"
+        ? [
+            {
+              "@type": ["VideoGame", "WebApplication"],
+              "@id": `${SITE_URL}/#game`,
+              url: `${SITE_URL}/play/`,
+              name: isEnglish ? "SoundLeap" : "声跃奇境 SoundLeap",
+              alternateName: isEnglish ? "声跃奇境" : "SoundLeap",
+              description,
+              inLanguage: language,
+              applicationCategory: "GameApplication",
+              applicationSubCategory: "Platform game",
+              operatingSystem: "Any operating system with a modern web browser",
+              browserRequirements:
+                "Requires JavaScript. Microphone input is optional; keyboard and touch controls are supported.",
+              gamePlatform: "Web browser",
+              playMode: "SinglePlayer",
+              genre: ["Platform game", "Runner game", "Voice-controlled game"],
+              isAccessibleForFree: true,
+              image: `${SITE_URL}/og-cover.png`,
+              offers: {
+                "@type": "Offer",
+                price: "0",
+                priceCurrency: "USD",
+                availability: "https://schema.org/InStock",
+              },
+              featureList: isEnglish
+                ? [
+                    "Continuous voice-volume jump control",
+                    "Keyboard and touch fallback controls",
+                    "Three campaign acts",
+                    "Endless challenge and leaderboard",
+                    "Local-only microphone analysis",
+                  ]
+                : [
+                    "连续声音音量控制跳跃",
+                    "空格键和触摸备用操作",
+                    "三幕剧情关卡",
+                    "无尽挑战与排行榜",
+                    "麦克风音频仅在本地分析",
+                  ],
+            },
+          ]
+        : []),
       {
-        "@type": ["VideoGame", "WebApplication"],
-        "@id": `${SITE_URL}/#game`,
+        "@type": webPageType,
+        "@id": `${canonicalUrl}#webpage`,
         url: canonicalUrl,
-        name: isEnglish ? "SoundLeap" : "声跃奇境 SoundLeap",
-        alternateName: isEnglish ? "声跃奇境" : "SoundLeap",
+        name: title,
         description,
         inLanguage: language,
-        applicationCategory: "GameApplication",
-        applicationSubCategory: "Platform game",
-        operatingSystem: "Any operating system with a modern web browser",
-        browserRequirements:
-          "Requires JavaScript. Microphone input is optional; keyboard and touch controls are supported.",
-        gamePlatform: "Web browser",
-        playMode: "SinglePlayer",
-        genre: ["Platform game", "Runner game", "Voice-controlled game"],
-        keywords: isEnglish
-          ? [
-              "voice-controlled browser game",
-              "indie web game",
-              "ChatGPT",
-              "OpenAI Codex",
-              "GPT",
-              "AI-assisted coding",
-            ]
-          : [
-              "声音控制浏览器游戏",
-              "独立网页游戏",
-              "ChatGPT",
-              "OpenAI Codex",
-              "GPT",
-              "AI 辅助编码",
-            ],
-        isAccessibleForFree: true,
         image: `${SITE_URL}/og-cover.png`,
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-        },
-        featureList: isEnglish
-          ? [
-              "Continuous voice-volume jump control",
-              "Keyboard and touch fallback controls",
-              "Three campaign acts",
-              "Endless challenge and leaderboard",
-              "Local-only microphone analysis",
-            ]
-          : [
-              "连续声音音量控制跳跃",
-              "空格键和触摸备用操作",
-              "三幕剧情关卡",
-              "无尽挑战与排行榜",
-              "麦克风音频仅在本地分析",
-            ],
+        isPartOf: { "@id": `${SITE_URL}/#website` },
       },
     ],
   };
@@ -95,14 +110,21 @@ export const PageMeta = ({
       <meta name="description" content={description} />
       <meta
         name="robots"
-        content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        content={
+          indexable
+            ? "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+            : "noindex, follow"
+        }
       />
       <meta name="application-name" content="SoundLeap" />
       <link rel="canonical" href={canonicalUrl} />
-      <link rel="alternate" hrefLang="zh-CN" href={`${SITE_URL}/`} />
-      <link rel="alternate" hrefLang="en" href={`${SITE_URL}/en/`} />
-      <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}/`} />
-      <meta property="og:type" content="website" />
+      <link rel="alternate" hrefLang="zh-CN" href={chineseUrl} />
+      <link rel="alternate" hrefLang="en" href={englishUrl} />
+      <link rel="alternate" hrefLang="x-default" href={chineseUrl} />
+      <meta
+        property="og:type"
+        content={pageType === "article" ? "article" : "website"}
+      />
       <meta property="og:site_name" content="SoundLeap" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
