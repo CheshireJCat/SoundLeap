@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp preview.png dist/og-cover.png",
+    "build": "vite build && cp preview.png dist/og-cover.png && node scripts/prerender-content-pages.mjs",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "type-check": "tsc -b && tsc -p tsconfig.functions.json",

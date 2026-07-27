@@ -2,6 +2,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
+  ArrowLeft,
   CircleDollarSign,
   Infinity as InfinityIcon,
   Languages,
@@ -15,6 +16,7 @@ import {
   Trophy,
   Volume2,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import PageMeta from "@/components/common/PageMeta";
 import {
   createVoiceRunnerGame,
@@ -44,6 +46,7 @@ import {
 import { useI18n } from "@/i18n/I18nProvider";
 import { localizeLevel } from "@/i18n/game";
 import { localizeErrorMessage } from "@/i18n/translations";
+import { localizePath } from "@/lib/sitePaths";
 import "./VoiceGamePage.css";
 
 type MicStatus = "idle" | "requesting" | "active" | "denied";
@@ -609,6 +612,9 @@ const VoiceGamePage = () => {
         title={t("meta.title")}
         description={t("meta.description")}
         language={language}
+        path="/play/"
+        pageType="game"
+        indexable={false}
       />
       <div className={`voice-game-page level-tone-${themeId}`}>
         <div
@@ -618,13 +624,6 @@ const VoiceGamePage = () => {
         />
         <div className="game-vignette" aria-hidden="true" />
         <div className="game-grain" aria-hidden="true" />
-        <div
-          id="bottom-ad-slot"
-          className="bottom-ad-slot"
-          data-ad-placement="bottom-banner"
-          aria-hidden="true"
-        />
-
         {phase === "playing" && (
           <div
             className="game-input-surface"
@@ -772,6 +771,13 @@ const VoiceGamePage = () => {
         {phase === "intro" && (
           <section className="opening-scene" aria-labelledby="game-title">
             <div className="opening-utilities">
+              <Link
+                className="game-site-return"
+                to={localizePath(language, "/")}
+              >
+                <ArrowLeft size={15} aria-hidden="true" />
+                {t("opening.backToSite")}
+              </Link>
               <button
                 type="button"
                 className="language-switch"

@@ -14,6 +14,7 @@ import {
   type Language,
 } from "./config";
 import { translate, type TranslationKey } from "./translations";
+import { pathForLanguageSwitch } from "@/lib/sitePaths";
 
 type TranslationParams = Record<string, string | number>;
 
@@ -60,7 +61,10 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
   }, [language]);
 
   const setLanguage = useCallback((nextLanguage: Language) => {
-    const nextPath = nextLanguage === "en" ? "/en/" : "/";
+    const nextPath = pathForLanguageSwitch(
+      window.location.pathname,
+      nextLanguage,
+    );
     if (window.location.pathname !== nextPath) {
       window.history.pushState({}, "", nextPath);
       window.dispatchEvent(new PopStateEvent("popstate"));

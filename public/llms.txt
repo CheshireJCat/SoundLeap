@@ -4,8 +4,13 @@
 
 ## Primary pages
 
-- [中文首页](https://toker.top/): 中文版游戏与三幕关卡入口
-- [English home](https://toker.top/en/): English game and campaign entry
+- [中文首页](https://toker.top/): 产品介绍、核心玩法与内容导航
+- [English home](https://toker.top/en/): Product introduction, core mechanics, and content navigation
+- [玩法指南](https://toker.top/guide/how-to-play/): 输入方式、护盾、暂停与进度保存
+- [声音控制说明](https://toker.top/guide/voice-control/): 本地音量分析、底噪估计与权限排查
+- [积分与排行榜](https://toker.top/guide/scoring/): 完整分值与成绩校验规则
+- [隐私说明](https://toker.top/privacy/): 麦克风、本地存储与排行榜数据
+- [开始游戏](https://toker.top/play/): 独立游戏入口
 
 ## Key facts
 

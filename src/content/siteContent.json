@@ -1,0 +1,964 @@
+{
+  "site": {
+    "zh-CN": {
+      "name": "声跃奇境",
+      "alternateName": "SoundLeap",
+      "tagline": "把声音变成跃过世界的风",
+      "nav": {
+        "home": "首页",
+        "guide": "玩法指南",
+        "levels": "关卡攻略",
+        "about": "开发札记",
+        "play": "开始游戏",
+        "privacy": "隐私",
+        "contact": "联系",
+        "language": "EN"
+      },
+      "footer": "一款由声音、节奏与月光组成的独立网页游戏。"
+    },
+    "en": {
+      "name": "SoundLeap",
+      "alternateName": "声跃奇境",
+      "tagline": "Turn your voice into wind beneath your feet",
+      "nav": {
+        "home": "Home",
+        "guide": "How to play",
+        "levels": "Act guides",
+        "about": "Dev notes",
+        "play": "Play now",
+        "privacy": "Privacy",
+        "contact": "Contact",
+        "language": "中文"
+      },
+      "footer": "An independent web game shaped by voice, rhythm, and moonlight."
+    }
+  },
+  "home": {
+    "zh-CN": {
+      "metaTitle": "声跃奇境 SoundLeap · 声音控制横版冒险游戏",
+      "description": "探索声跃奇境的声音控制玩法、三幕关卡、积分规则与隐私设计，或直接在浏览器中开始免费的横版冒险。",
+      "eyebrow": "原创声音控制浏览器游戏",
+      "title": "声跃奇境",
+      "lead": "不用方向键。让轻声托起小跳，让响亮的声音跨过深谷；也可以使用空格键或触摸完成整段旅程。",
+      "primaryCta": "进入游戏",
+      "secondaryCta": "先读玩法",
+      "introEyebrow": "为什么是声音",
+      "introTitle": "奔跑是自动的，节奏由你决定。",
+      "introParagraphs": [
+        "声跃奇境是一款原创的横版跑酷游戏。角色会持续向前，而玩家通过声音大小控制跳跃高度：轻声适合越过石块，较响的声音适合跨越沟壑，安静下来则让角色自然落地。",
+        "麦克风并不是唯一入口。键盘空格键和触摸操作使用同一套连续跳跃逻辑，因此在没有麦克风、拒绝权限或身处安静场所时，仍然可以完整游玩。",
+        "三幕剧情关卡逐步增加速度、障碍密度与敌人组合；无尽挑战则在同一场景中持续生成地图，保留血量与积分，让节奏不断加快。"
+      ],
+      "stepsTitle": "一次跳跃，三个判断",
+      "steps": [
+        {
+          "number": "01",
+          "title": "发声",
+          "body": "浏览器只读取实时音量，不识别语音内容。轻声触发短促的小跳，声音越响，向上的力量越强。"
+        },
+        {
+          "number": "02",
+          "title": "留白",
+          "body": "停止发声，让角色回落。真正的难点不是一直大声，而是在障碍之间给每次落地留出空间。"
+        },
+        {
+          "number": "03",
+          "title": "续上节奏",
+          "body": "落地后再次起跳。金币轨迹、回声位置和敌人巡逻共同提示下一次发声的时机。"
+        }
+      ],
+      "levelsEyebrow": "三幕旅程",
+      "levelsTitle": "每一幕都在改变你发声的方式。",
+      "levels": [
+        {
+          "number": "01",
+          "name": "听风原野",
+          "subtitle": "先学会让声音落地",
+          "body": "宽阔落脚区与清晰金币轨迹帮助你理解小跳、高跳、安静落地和木桩顶部落脚。",
+          "path": "/levels/windlisten-meadow/"
+        },
+        {
+          "number": "02",
+          "name": "雾林回声",
+          "subtitle": "连续沟壑开始打乱呼吸",
+          "body": "更密的障碍与巡游敌人要求你缩短判断时间，并在连续跳跃之间重新找回节奏。",
+          "path": "/levels/echoing-mistwood/"
+        },
+        {
+          "number": "03",
+          "name": "星坠峡谷",
+          "subtitle": "把准确留到速度之后",
+          "body": "更短的平台、更长的沟壑和更快的敌人组成最终考验，稳定比持续大声更重要。",
+          "path": "/levels/starfall-gorge/"
+        }
+      ],
+      "trustEyebrow": "声音留在你的设备上",
+      "trustTitle": "游戏需要音量，不需要录音。",
+      "trustBody": "麦克风音频通过 Web Audio API 在当前浏览器中即时分析，原始声音不会上传或保存。音量只是一个短暂的控制信号，页面关闭后不会留下录音。",
+      "trustPoints": [
+        "不进行语音识别",
+        "不上传原始音频",
+        "拒绝麦克风后仍可游玩"
+      ],
+      "guidesTitle": "在起跑前，把规则读清楚",
+      "guides": [
+        {
+          "label": "操作",
+          "title": "从第一次发声到稳定落地",
+          "description": "了解麦克风、空格键、触摸操作和暂停流程。",
+          "path": "/guide/how-to-play/"
+        },
+        {
+          "label": "声音",
+          "title": "环境噪声为什么不会让角色乱跳",
+          "description": "查看底噪估计、音量平滑与权限排查方法。",
+          "path": "/guide/voice-control/"
+        },
+        {
+          "label": "积分",
+          "title": "金币、回声、踩怪与排行榜",
+          "description": "理解每一种得分来源和无尽挑战的记录规则。",
+          "path": "/guide/scoring/"
+        }
+      ],
+      "finalTitle": "风已经在前方等你。",
+      "finalBody": "无需注册，打开浏览器即可开始第一幕。麦克风不可用时，按住空格键或触摸画面同样可以跳跃。",
+      "finalCta": "开始第一幕"
+    },
+    "en": {
+      "metaTitle": "SoundLeap · A Voice-Controlled Platform Adventure",
+      "description": "Explore SoundLeap's voice controls, three acts, scoring rules, and privacy design, or start the free browser adventure right away.",
+      "eyebrow": "An original voice-controlled browser game",
+      "title": "SoundLeap",
+      "lead": "No direction keys. Use a soft sound for a small leap, a louder voice for a wide gap, or play the entire journey with Space and touch controls.",
+      "primaryCta": "Enter the game",
+      "secondaryCta": "Read the guide",
+      "introEyebrow": "Why voice",
+      "introTitle": "The run is automatic. The rhythm is yours.",
+      "introParagraphs": [
+        "SoundLeap is an original side-scrolling runner. Your character keeps moving while voice volume shapes every jump: use a soft sound for a stone, speak louder for a gap, and go quiet to let the runner land.",
+        "The microphone is not the only way in. The Space key and touch input use the same continuous jump model, so the full game remains playable without a microphone or when permission is denied.",
+        "Three campaign acts gradually increase speed, obstacle density, and enemy combinations. Endless mode streams new terrain into one continuous scene while preserving health and score."
+      ],
+      "stepsTitle": "One jump, three decisions",
+      "steps": [
+        {
+          "number": "01",
+          "title": "Make a sound",
+          "body": "The browser reads live volume only, never speech content. A soft sound makes a short hop; more volume adds upward force."
+        },
+        {
+          "number": "02",
+          "title": "Leave space",
+          "body": "Go quiet and allow the runner to fall. The challenge is not constant volume but leaving enough room for a clean landing."
+        },
+        {
+          "number": "03",
+          "title": "Find the next beat",
+          "body": "Jump again after landing. Coin trails, echoes, and enemy patrols all hint at the timing of your next sound."
+        }
+      ],
+      "levelsEyebrow": "Three-act journey",
+      "levelsTitle": "Every act changes the way you use your voice.",
+      "levels": [
+        {
+          "number": "01",
+          "name": "Windlisten Meadow",
+          "subtitle": "Learn to let your voice land",
+          "body": "Wide platforms and readable coin trails teach small leaps, high jumps, quiet landings, and safe stump tops.",
+          "path": "/levels/windlisten-meadow/"
+        },
+        {
+          "number": "02",
+          "name": "Echoing Mistwood",
+          "subtitle": "Connected gaps disturb your breath",
+          "body": "Denser obstacles and roaming enemies shorten reaction time and ask you to recover your rhythm between jumps.",
+          "path": "/levels/echoing-mistwood/"
+        },
+        {
+          "number": "03",
+          "name": "Starfall Gorge",
+          "subtitle": "Keep precision after speed arrives",
+          "body": "Shorter platforms, wider gaps, and faster enemies form the final test. Steady timing matters more than constant volume.",
+          "path": "/levels/starfall-gorge/"
+        }
+      ],
+      "trustEyebrow": "Your voice stays on your device",
+      "trustTitle": "The game needs volume, not a recording.",
+      "trustBody": "Microphone audio is analyzed immediately in the current browser through the Web Audio API. Raw audio is never uploaded or saved; volume exists only as a temporary control signal.",
+      "trustPoints": [
+        "No speech recognition",
+        "No raw audio upload",
+        "Fully playable without microphone access"
+      ],
+      "guidesTitle": "Know the rules before the first run",
+      "guides": [
+        {
+          "label": "Controls",
+          "title": "From first sound to reliable landing",
+          "description": "Learn microphone, Space, touch, and pause controls.",
+          "path": "/guide/how-to-play/"
+        },
+        {
+          "label": "Voice",
+          "title": "Why room noise does not trigger random jumps",
+          "description": "See how noise estimation, smoothing, and permissions work.",
+          "path": "/guide/voice-control/"
+        },
+        {
+          "label": "Scoring",
+          "title": "Coins, echoes, stomps, and the leaderboard",
+          "description": "Understand every score source and endless-run records.",
+          "path": "/guide/scoring/"
+        }
+      ],
+      "finalTitle": "The wind is already waiting.",
+      "finalBody": "No account is required. Start Act One in your browser, or hold Space or the screen when a microphone is unavailable.",
+      "finalCta": "Begin Act One"
+    }
+  },
+  "pages": [
+    {
+      "id": "how-to-play",
+      "path": "/guide/how-to-play/",
+      "zh-CN": {
+        "category": "玩法指南",
+        "title": "如何游玩声跃奇境",
+        "description": "从设备准备、声音跳跃到护盾、暂停和移动端操作，完整了解声跃奇境的基础玩法。",
+        "intro": "角色会自动向右奔跑，你只负责决定什么时候起跳、跳多高，以及什么时候安静下来落地。下面这套流程适用于麦克风、键盘与触摸三种输入。",
+        "readingTime": "约 6 分钟",
+        "sections": [
+          {
+            "title": "开始前的设备准备",
+            "paragraphs": [
+              "推荐使用最新版 Chrome、Edge、Safari 或 Firefox，并保持页面处于前台。选择“开始第一幕”后，浏览器可能请求麦克风权限；允许权限即可使用声音控制，拒绝后游戏会自动保留键盘和触摸操作。",
+              "使用麦克风时不必贴近设备或持续喊叫。正常说话的音量已经足够，距离麦克风约一臂通常更容易控制。扬声器播放的音乐也可能被当成环境声音，因此建议使用耳机或降低外放音量。"
+            ],
+            "bullets": [
+              "桌面端：按住空格键可以替代发声。",
+              "手机和平板：按住游戏画面可以替代发声。",
+              "横屏能提供更宽的前方视野，但竖屏同样可以进入游戏。"
+            ]
+          },
+          {
+            "title": "控制跳跃高度",
+            "paragraphs": [
+              "游戏把实时音量映射为连续的跳跃力量，而不是简单的“跳或不跳”。短促轻声适合越过石块，持续稍响的声音适合跨过较宽沟壑；当角色已经越过障碍时及时安静，能够更快回到地面并准备下一跳。",
+              "角色只有在地面或允许落脚的平台上才能开始新的完整跳跃。空中继续发声会维持一部分上升力量，但无法无限悬停。观察金币形成的弧线，可以快速理解当前地形需要的高度。"
+            ]
+          },
+          {
+            "title": "护盾、生命与安全落脚",
+            "paragraphs": [
+              "剧情模式每一关有三条命，每条命包含两格护盾。普通碰撞会消耗一格护盾并触发短暂无敌；护盾耗尽或跌入沟壑后，本条命结束。回血道具会恢复一格护盾，满护盾时拾取则转换为积分。",
+              "石块与荆棘需要完整越过。木桩只有迎面一侧危险，顶部可以落脚，越过后从背面接近也不会受伤。敌人从侧面接触会造成伤害，从上方落下踩中则可以消灭敌人并获得反弹。"
+            ]
+          },
+          {
+            "title": "暂停、失败与进度保存",
+            "paragraphs": [
+              "游戏中可随时使用右上角暂停按钮。暂停菜单允许继续、重新开始本关或返回关卡选择；离开页面前不需要手动保存。已解锁关卡、已完成关卡和本机最高分会保存在当前浏览器。",
+              "本地进度不会自动同步到另一台设备或另一个浏览器。无尽排行榜使用匿名设备标识保存最高成绩，但不要求注册账号。清除浏览器站点数据会同时清除本地关卡进度和玩家档案。"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "How to play",
+        "title": "How to play SoundLeap",
+        "description": "Learn device setup, voice-powered jumps, shields, pausing, and mobile controls in one complete SoundLeap guide.",
+        "intro": "The runner moves to the right automatically. You decide when to jump, how high to rise, and when to go quiet for the landing. The same flow works with microphone, keyboard, and touch input.",
+        "readingTime": "About 6 minutes",
+        "sections": [
+          {
+            "title": "Prepare your device",
+            "paragraphs": [
+              "Use a current version of Chrome, Edge, Safari, or Firefox and keep the page in the foreground. The browser may request microphone permission after you begin Act One. Allow it for voice control, or decline and continue with keyboard and touch controls.",
+              "You do not need to shout or stay close to the device. Normal speaking volume from roughly an arm's length is usually easier to control. Music from speakers can become room noise, so headphones or lower speaker volume may help."
+            ],
+            "bullets": [
+              "Desktop: hold Space instead of making a sound.",
+              "Phone and tablet: press and hold the game surface.",
+              "Landscape gives you more forward visibility, though portrait can still launch the game."
+            ]
+          },
+          {
+            "title": "Shape the jump",
+            "paragraphs": [
+              "SoundLeap maps live volume to continuous jump force instead of a simple on/off action. A short soft sound clears a stone, while a slightly louder sustained sound crosses a wider gap. Go quiet as soon as the obstacle is behind you to land sooner and prepare the next jump.",
+              "A full new jump begins only from the ground or a safe platform. Sound made in the air can preserve some upward force but cannot hold the runner forever. Coin arcs offer a readable clue to the height required by the terrain."
+            ]
+          },
+          {
+            "title": "Shields, lives, and safe landings",
+            "paragraphs": [
+              "Campaign acts provide three lives, each with two shield cells. A normal collision removes one cell and grants brief invulnerability. Losing both cells or falling into a gap ends that life. Recovery items restore one cell, or become points when the shield is already full.",
+              "Stones and brambles must be cleared. Only the front face of a stump is dangerous; its top is safe to land on and its back is harmless. Side contact with an enemy causes damage, while landing from above defeats it and creates a bounce."
+            ]
+          },
+          {
+            "title": "Pause, failure, and saved progress",
+            "paragraphs": [
+              "Use the pause control at any time to resume, restart the current act, or return to act selection. Unlocked acts, completed acts, and the local best score are stored automatically in the current browser.",
+              "Local progress does not sync to another device or browser. The endless leaderboard keeps the best result under an anonymous device identifier and requires no account. Clearing site data also clears local campaign progress and the player profile."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice-control",
+      "path": "/guide/voice-control/",
+      "zh-CN": {
+        "category": "声音控制",
+        "title": "声音如何变成一次跳跃",
+        "description": "了解声跃奇境如何在本地读取音量、适应环境底噪，并排查麦克风权限和误触发问题。",
+        "intro": "声音控制的核心不是识别你说了什么，而是估计这一瞬间比房间底噪响了多少。这个差值经过平滑后，才会成为角色的跳跃力量。",
+        "readingTime": "约 5 分钟",
+        "sections": [
+          {
+            "title": "只分析音量，不识别内容",
+            "paragraphs": [
+              "获得权限后，浏览器通过 Web Audio API 读取麦克风的短时波形，并在设备上计算均方根音量。游戏不会把声音转换成文字，也不会判断玩家说出的词语。",
+              "原始音频流只存在于当前页面的浏览器进程中。暂停并不会上传声音；退出游戏或关闭页面时，音频轨道会停止，音频上下文也会关闭。"
+            ]
+          },
+          {
+            "title": "底噪估计与平滑",
+            "paragraphs": [
+              "空调、风扇和电脑风噪会形成稳定的背景音。游戏在较安静的时刻缓慢更新底噪估计，再从实时音量中扣除这部分影响，因此稳定噪声通常不会持续触发跳跃。",
+              "音量结果还会进行时间平滑，避免单个爆音让角色突然窜高。代价是输入不会像按键那样完全瞬时；用短而清晰的发声，比连续忽大忽小更容易控制。"
+            ]
+          },
+          {
+            "title": "权限或设备异常时怎么办",
+            "paragraphs": [
+              "如果浏览器显示麦克风被阻止，可点击地址栏旁的站点权限图标，允许麦克风后刷新页面。iOS 和 macOS 还可能要求在系统设置中为浏览器开启麦克风权限。",
+              "如果音量条持续跳动，先关闭外放、远离风口并刷新页面，让底噪重新估计。若仍不稳定，使用空格键或触摸不会影响关卡、积分和排行榜资格。"
+            ],
+            "bullets": [
+              "确认当前页面使用 HTTPS。",
+              "检查是否选择了正确的输入设备。",
+              "关闭占用麦克风的会议或录音应用后重试。"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "Voice control",
+        "title": "How sound becomes a jump",
+        "description": "Learn how SoundLeap reads volume locally, adapts to room noise, and resolves microphone permission or false-trigger problems.",
+        "intro": "Voice control does not identify what you say. It estimates how much louder the present moment is than the room's background noise, smooths that difference, and turns it into jump force.",
+        "readingTime": "About 5 minutes",
+        "sections": [
+          {
+            "title": "Volume only, never speech content",
+            "paragraphs": [
+              "After permission is granted, the browser reads short microphone waveforms through the Web Audio API and calculates their root-mean-square volume on the device. The game never converts sound into text or identifies spoken words.",
+              "The raw stream exists only inside the current browser process. Pausing does not upload sound. Leaving the game or closing the page stops the audio tracks and closes the audio context."
+            ]
+          },
+          {
+            "title": "Noise-floor estimation and smoothing",
+            "paragraphs": [
+              "Air conditioning, fans, and computer noise create a stable background level. During quieter moments, the game slowly updates its noise estimate and subtracts that influence from live volume, so consistent room noise should not keep triggering jumps.",
+              "The resulting value is smoothed over time to prevent a single pop from launching the runner unexpectedly. This adds a tiny delay compared with a key press; short, clear sounds are easier to control than constantly changing volume."
+            ]
+          },
+          {
+            "title": "When permission or hardware fails",
+            "paragraphs": [
+              "If the browser blocks the microphone, open the site-permission control beside the address bar, allow access, and reload. iOS and macOS may also require microphone permission for the browser in system settings.",
+              "If the meter moves constantly, turn down speakers, move away from airflow, and reload so the noise floor can settle again. Space and touch input preserve every game rule, score source, and leaderboard opportunity."
+            ],
+            "bullets": [
+              "Confirm that the page is using HTTPS.",
+              "Check that the intended input device is selected.",
+              "Close meeting or recording apps that may hold the microphone."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scoring",
+      "path": "/guide/scoring/",
+      "zh-CN": {
+        "category": "积分与排行榜",
+        "title": "每一分从哪里来",
+        "description": "查看金币、回声、敌人、回血道具与无尽地图段的完整积分规则，以及排行榜如何保存最高分。",
+        "intro": "剧情模式用积分记录单次关卡表现，无尽挑战则把所有地图段累积成一次连续成绩。理解分值后，你可以主动选择安全路线或高风险路线。",
+        "readingTime": "约 5 分钟",
+        "facts": [
+          ["金币", "100 分"],
+          ["回声", "250 分"],
+          ["踩落飞蛾", "350 分"],
+          ["踩落雾灵", "500 分"],
+          ["恢复一格护盾", "200 分"],
+          ["满护盾拾取回血", "120 分"],
+          ["完成无尽地图段", "1000 + 段数 × 250 分"]
+        ],
+        "sections": [
+          {
+            "title": "安全路线与高分路线",
+            "paragraphs": [
+              "金币通常沿安全跳跃弧线排列，适合确认起跳时机；回声的位置更偏离基础路线，需要更准确的高度控制。为了一个回声强行延长跳跃，可能导致下一次落地来不及，因此并非每个收集物都值得冒险。",
+              "敌人只有从上方踩中才会得分。雾灵分值高于飞蛾，但巡逻速度和碰撞位置也更难判断。护盾只剩一格时，优先保持路线稳定通常比追求一次踩怪更划算。"
+            ]
+          },
+          {
+            "title": "无尽挑战如何增长",
+            "paragraphs": [
+              "无尽模式按第一幕、第二幕、第三幕的地形顺序循环，但不会切换场景。每完成一段都会获得通关奖励，后续段落的奖励逐步增加，同时奔跑速度按平缓的对数曲线提升。",
+              "分数、护盾和角色状态会跨段保留。某一段少拿几个金币不会中断成绩；真正决定高分的是能否在速度提高后继续稳定完成地图。"
+            ]
+          },
+          {
+            "title": "排行榜记录与校验",
+            "paragraphs": [
+              "无尽成绩大于零后才能提交。每台设备生成一个匿名标识，排行榜只保留该设备的最高分；新成绩更高时更新分数，修改名称时也会更新显示名称。",
+              "游戏会记录本局中金币、回声、敌人、受伤和通关事件，并由服务器按地图规则校验。排行榜不接收原始麦克风音频，也不要求邮箱、手机号或登录账号。"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "Scoring and leaderboard",
+        "title": "Where every point comes from",
+        "description": "See complete values for coins, echoes, enemies, recovery items, endless stages, and how the leaderboard stores a best score.",
+        "intro": "Campaign score describes one act. Endless mode combines every streamed terrain segment into a continuous run. Knowing the values helps you choose between a safe line and a high-risk route.",
+        "readingTime": "About 5 minutes",
+        "facts": [
+          ["Coin", "100 points"],
+          ["Echo", "250 points"],
+          ["Moth stomp", "350 points"],
+          ["Wisp stomp", "500 points"],
+          ["Restore one shield cell", "200 points"],
+          ["Recovery at full shield", "120 points"],
+          ["Complete an endless segment", "1000 + segment × 250 points"]
+        ],
+        "sections": [
+          {
+            "title": "Safe lines and high-score lines",
+            "paragraphs": [
+              "Coins usually follow a safe jump arc and help confirm timing. Echoes sit farther from the basic route and require more accurate height control. Extending a jump for one echo may leave no room for the next landing, so not every collectible is worth the risk.",
+              "An enemy scores only when stomped from above. Wisps are worth more than moths but are harder to read. With one shield cell left, preserving a stable line is usually more valuable than forcing an enemy stomp."
+            ]
+          },
+          {
+            "title": "How endless difficulty grows",
+            "paragraphs": [
+              "Endless mode cycles through Act One, Two, and Three terrain without changing scenes. Completing a segment adds a growing clear bonus while running speed rises along a gentle logarithmic curve.",
+              "Score, shield, and runner state survive each boundary. Missing a few coins never ends the result; high scores come from staying consistent after the pace increases."
+            ]
+          },
+          {
+            "title": "Leaderboard records and validation",
+            "paragraphs": [
+              "An endless score must be greater than zero before submission. Each device receives an anonymous identifier and keeps one best leaderboard result. A higher run updates the score, while changing the player name updates its display value.",
+              "The game records coin, echo, enemy, damage, and segment-clear events for server-side validation against map rules. The leaderboard never receives raw microphone audio and requires no email, phone number, or account."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "windlisten-meadow",
+      "path": "/levels/windlisten-meadow/",
+      "zh-CN": {
+        "category": "第一幕攻略",
+        "title": "听风原野：先学会落地",
+        "description": "听风原野完整攻略：理解轻声小跳、响声高跳、木桩落脚、护盾与第一批巡游敌人。",
+        "intro": "第一幕不是速度测试，而是一段输入教学。宽平台给你足够时间观察声音与高度的关系，真正的目标是建立“发声—安静—落地”的循环。",
+        "readingTime": "约 4 分钟",
+        "facts": [
+          ["基础速度", "220"],
+          ["地图长度", "5600"],
+          ["回声", "8 枚"],
+          ["主要敌人", "飞蛾、雾灵"]
+        ],
+        "sections": [
+          {
+            "title": "前半段：用金币轨迹校准声音",
+            "paragraphs": [
+              "起点后的第一组金币形成浅弧线，只需要短促轻声。不要为了跳得漂亮而持续发声；越早安静，角色越早落地，也就越容易处理下一块石头。",
+              "第一个短沟需要比石块更长的发声，但不必一次用到最大音量。观察角色上升速度，在越过沟边后立即收声，比单纯提高音量更可靠。"
+            ]
+          },
+          {
+            "title": "木桩与巡游敌人",
+            "paragraphs": [
+              "木桩迎面区域会造成伤害，但顶部属于安全平台。高度不足时可以直接落在顶部，再从木桩上完成第二次起跳；越过后，木桩背面不会追击或造成碰撞。",
+              "第一批敌人巡逻范围较短。等待它向远离你的方向移动后再跳最安全；如果选择踩怪，应确保角色仍在下落阶段，并把落点放在敌人身体上方。"
+            ]
+          },
+          {
+            "title": "通关前检查",
+            "paragraphs": [
+              "第一幕共有多段宽阔地面，适合在安全区域观察音量条。若每次起跳都接近最大高度，尝试把发声时间缩短，而不是刻意压低到几乎没有声音。",
+              "通关后第二幕会在当前浏览器解锁。漏掉回声不会阻止通关，也不会影响关卡解锁，因此第一次游玩应优先熟悉落地节奏。"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "Act One guide",
+        "title": "Windlisten Meadow: learn to land",
+        "description": "A complete Windlisten Meadow guide to soft hops, louder jumps, safe stump tops, shields, and the first roaming enemies.",
+        "intro": "Act One is an input lesson rather than a speed test. Wide platforms give you time to see how volume changes height. The real goal is a repeatable sound–silence–landing cycle.",
+        "readingTime": "About 4 minutes",
+        "facts": [
+          ["Base speed", "220"],
+          ["World length", "5600"],
+          ["Echoes", "8"],
+          ["Enemies", "Moths and wisps"]
+        ],
+        "sections": [
+          {
+            "title": "First half: calibrate with coin trails",
+            "paragraphs": [
+              "The first coins form a shallow arc and need only a short soft sound. Do not sustain volume just to make the jump look higher. Going quiet early creates an earlier landing and more room for the next stone.",
+              "The first short gap needs a longer sound than a stone, but not maximum volume. Watch the runner's rise and release as soon as the far edge is clear; timing is more reliable than volume alone."
+            ]
+          },
+          {
+            "title": "Stumps and roaming enemies",
+            "paragraphs": [
+              "The front face of a stump causes damage, but its top is a safe platform. An undersized jump can land there and continue with a second takeoff. Once passed, the back of the stump does not remain dangerous.",
+              "Early enemies patrol over short distances. The safest timing is when they move away from you. For a stomp, make sure the runner is descending and center the landing above the enemy."
+            ]
+          },
+          {
+            "title": "Before the finish",
+            "paragraphs": [
+              "Act One contains several long safe surfaces where you can watch the volume meter. If every jump reaches maximum height, shorten each sound instead of trying to whisper below the trigger level.",
+              "Completing the act unlocks Act Two in this browser. Missing echoes never blocks completion, so a first run should prioritize a stable landing rhythm."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "echoing-mistwood",
+      "path": "/levels/echoing-mistwood/",
+      "zh-CN": {
+        "category": "第二幕攻略",
+        "title": "雾林回声：在连续沟壑之间换气",
+        "description": "雾林回声攻略：处理更密集的平台间隔、荆棘、木桩和多只巡游敌人。",
+        "intro": "第二幕把第一幕学到的单次跳跃连接起来。平台变短、敌人变多，安全关键是提前决定下一次落地，而不是看到障碍后才临时提高音量。",
+        "readingTime": "约 4 分钟",
+        "facts": [
+          ["基础速度", "250"],
+          ["地图长度", "6400"],
+          ["回声", "9 枚"],
+          ["敌人数量", "5 只"]
+        ],
+        "sections": [
+          {
+            "title": "把视线放到下一块平台",
+            "paragraphs": [
+              "连续沟壑意味着当前落点往往就是下一次起跳点。起跳前先判断远端平台的长度：平台较短时应提前收声，让角色落在靠前位置并获得更长的加速空间。",
+              "金币轨迹仍然可靠，但回声会把你引向更高或更晚的落点。护盾不足时，可以放弃偏离主线的回声，先保证连续两次落地。"
+            ]
+          },
+          {
+            "title": "障碍与敌人组合",
+            "paragraphs": [
+              "雾林会把石块、木桩和荆棘放在较近的距离内。越过第一个障碍后立即收声，通常比试图用一次高跳跨过全部物体更安全。",
+              "敌人与沟壑相邻时，不必强求踩怪。可以选择从敌人上方完整越过并落在下一平台；如果落点不确定，保留护盾比额外积分更重要。"
+            ]
+          },
+          {
+            "title": "恢复节奏的方法",
+            "paragraphs": [
+              "连续失误后，先在下一段平地使用一次很小的跳跃，重新确认输入延迟和当前环境音量。暂停游戏也会停止场景推进，适合在移动设备姿势变化后重新握稳设备。",
+              "第二幕的目标不是全收集，而是在速度提高后仍能重复稳定动作。能连续完成三次干净落地，通常比一次冒险高跳更接近通关。"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "Act Two guide",
+        "title": "Echoing Mistwood: breathe between connected gaps",
+        "description": "An Echoing Mistwood guide for denser platform gaps, brambles, stumps, and multiple roaming enemies.",
+        "intro": "Act Two connects the individual jumps taught in the meadow. Platforms shrink and enemies multiply. Safety comes from choosing the next landing before an obstacle forces a late volume change.",
+        "readingTime": "About 4 minutes",
+        "facts": [
+          ["Base speed", "250"],
+          ["World length", "6400"],
+          ["Echoes", "9"],
+          ["Enemies", "5"]
+        ],
+        "sections": [
+          {
+            "title": "Look toward the next platform",
+            "paragraphs": [
+              "With connected gaps, the present landing is often the next takeoff point. Judge the far platform before jumping. On a short platform, release early, land near its front, and preserve more runway for the next leap.",
+              "Coin trails remain dependable, while echoes may pull you toward a higher or later landing. When shields are low, leave an off-line echo behind and protect the next two landings."
+            ]
+          },
+          {
+            "title": "Obstacle and enemy combinations",
+            "paragraphs": [
+              "Mistwood places stones, stumps, and brambles closer together. Release immediately after the first obstacle; one enormous jump over every object is usually less safe than two controlled arcs.",
+              "When an enemy stands near a gap, a stomp is optional. A complete jump over the enemy to the next platform avoids the scoring risk. Preserve the shield when the landing is uncertain."
+            ]
+          },
+          {
+            "title": "Recovering your rhythm",
+            "paragraphs": [
+              "After repeated mistakes, use one tiny hop on the next safe surface to confirm input delay and the current room volume. Pausing stops the scene and gives mobile players time to adjust their grip.",
+              "Act Two is not an all-collectibles test. Three clean landings after the speed increase are usually more valuable than one ambitious high jump."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "starfall-gorge",
+      "path": "/levels/starfall-gorge/",
+      "zh-CN": {
+        "category": "第三幕攻略",
+        "title": "星坠峡谷：速度之后仍要准确",
+        "description": "星坠峡谷最终幕攻略：在更短平台、更长沟壑与高速敌人之间保持稳定节奏。",
+        "intro": "第三幕不会引入新的操作，却会压缩所有决策时间。长沟壑需要足够的上升力量，短平台又要求迅速落地，因此控制发声时长比单纯提高音量更重要。",
+        "readingTime": "约 4 分钟",
+        "facts": [
+          ["基础速度", "285"],
+          ["地图长度", "7060"],
+          ["回声", "11 枚"],
+          ["敌人数量", "6 只"]
+        ],
+        "sections": [
+          {
+            "title": "长沟壑的起跳位置",
+            "paragraphs": [
+              "不要在平台刚出现时立即跳。让角色靠近边缘再开始较强的发声，可以把更多水平移动距离留在空中；但也不要等到脚已经离开平台才输入。",
+              "越过远端边缘后立刻收声。第三幕很多安全平台都很短，如果继续维持高跳，角色可能直接越过整个落脚区。"
+            ]
+          },
+          {
+            "title": "高速敌人的取舍",
+            "paragraphs": [
+              "敌人的巡逻速度明显提高，从侧面追逐通常没有收益。若不能在起跳时确定踩踏轨迹，就把敌人当作需要越过的移动障碍。",
+              "第三幕的回血道具位置更适合作为路线锚点。护盾受损后优先朝回血道具调整落点，而不是继续追逐高处回声。"
+            ]
+          },
+          {
+            "title": "终章与无尽模式准备",
+            "paragraphs": [
+              "完成第三幕代表你已经掌握全部基础地形。无尽模式会循环三幕模板并逐段加速，因此星坠峡谷的短平台控制会成为后续高分的核心能力。",
+              "如果第三幕经常在同一位置失败，不必从头改变音量习惯。只调整该跳的起跳点或收声时间，通常比整体变得更响更有效。"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "Act Three guide",
+        "title": "Starfall Gorge: keep precision after speed",
+        "description": "A final-act guide to stable rhythm across shorter platforms, wider gaps, and faster enemies in Starfall Gorge.",
+        "intro": "Act Three adds no new input but compresses every decision. Wide gaps need upward force while short platforms demand an early landing, so sound duration matters more than simply becoming louder.",
+        "readingTime": "About 4 minutes",
+        "facts": [
+          ["Base speed", "285"],
+          ["World length", "7060"],
+          ["Echoes", "11"],
+          ["Enemies", "6"]
+        ],
+        "sections": [
+          {
+            "title": "Takeoff points for wide gaps",
+            "paragraphs": [
+              "Do not jump as soon as a platform appears. Move closer to the edge before making a stronger sound to preserve more horizontal distance in the air, but begin before the runner's feet leave the platform.",
+              "Release the moment the far edge is clear. Many safe platforms in Act Three are short, and a sustained high jump can skip the entire landing surface."
+            ]
+          },
+          {
+            "title": "Choosing around faster enemies",
+            "paragraphs": [
+              "Enemy patrol speed is substantially higher, and chasing from the side offers little value. If the stomp line is not obvious at takeoff, treat the enemy as a moving obstacle to clear.",
+              "Recovery items become useful route anchors. After shield damage, adjust the landing toward recovery before pursuing an elevated echo."
+            ]
+          },
+          {
+            "title": "Preparing for endless mode",
+            "paragraphs": [
+              "Completing Act Three means you have seen every base terrain pattern. Endless mode cycles these templates at increasing speed, so short-platform control becomes the foundation of a high score.",
+              "If one location causes repeated failures, do not rebuild your entire volume habit. Change only the takeoff point or release time for that jump; becoming louder everywhere is rarely the answer."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "about",
+      "path": "/about/",
+      "zh-CN": {
+        "category": "开发札记",
+        "title": "从一个声音实验到三幕旅程",
+        "description": "了解声跃奇境的原创设计目标、开发过程、技术选择和 AI 辅助编码边界。",
+        "intro": "声跃奇境从一个问题开始：如果横版游戏拿走方向键，只留下呼吸和节奏，玩家还能否建立可靠的控制感？",
+        "readingTime": "约 5 分钟",
+        "sections": [
+          {
+            "title": "设计目标",
+            "paragraphs": [
+              "游戏选择自动奔跑，是为了把注意力集中在跳跃高度和落地时机。声音并不是装饰性的开关，而是连续输入；玩家需要在发声和安静之间建立节奏，这与传统按键的即时触发形成明显差异。",
+              "为了让声音控制不成为进入门槛，空格键和触摸始终保留，并使用相同的物理规则。无论输入方式如何，玩家面对的地形、护盾、敌人和积分都完全一致。"
+            ]
+          },
+          {
+            "title": "技术与美术",
+            "paragraphs": [
+              "React 负责页面状态、麦克风、暂停、排行榜和本地进度，Phaser Arcade Physics 负责角色移动、碰撞、敌人巡逻和流式地图。Cloudflare Pages Functions 与 D1 提供无尽挑战凭证、成绩校验和匿名排行榜。",
+              "月夜纸雕森林、角色、敌人、雾气、障碍与粒子均由程序化图形构成。选择程序化素材可以保持加载轻量，也让不同关卡在共享视觉语言的同时拥有独立色调。"
+            ]
+          },
+          {
+            "title": "AI 辅助开发说明",
+            "paragraphs": [
+              "项目在原型、代码协作和文档整理中使用了 ChatGPT、OpenAI Codex 与 GPT 辅助。玩法目标、关卡取舍、最终代码审查、部署和内容责任仍由项目维护者决定。",
+              "公开说明 AI 辅助过程不是把生成内容当作产品价值。声跃奇境的价值来自可以实际游玩的原创机制、经过调整的关卡数据、碰撞规则、排行榜校验和持续维护。"
+            ]
+          },
+          {
+            "title": "开放反馈",
+            "paragraphs": [
+              "项目源代码公开托管于 GitHub。设备兼容、无障碍体验、关卡异常和隐私问题都可以通过仓库 Issue 提交，并请附上浏览器、系统版本和复现步骤。"
+            ],
+            "links": [
+              {
+                "label": "查看 SoundLeap GitHub 仓库",
+                "url": "https://github.com/CheshireJCat/SoundLeap"
+              }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "Development notes",
+        "title": "From a voice experiment to a three-act journey",
+        "description": "Learn about SoundLeap's original design goal, development process, technology choices, and boundaries for AI-assisted coding.",
+        "intro": "SoundLeap began with one question: if a side-scroller removes direction keys and leaves only breath and rhythm, can the player still build a reliable sense of control?",
+        "readingTime": "About 5 minutes",
+        "sections": [
+          {
+            "title": "Design goal",
+            "paragraphs": [
+              "Automatic running focuses attention on jump height and landing time. Voice is not a decorative switch but continuous input; players form a rhythm between sound and silence that feels distinct from an immediate key press.",
+              "Space and touch remain available so voice never becomes an entry barrier. Every input uses the same physics, terrain, shields, enemies, and scoring rules."
+            ]
+          },
+          {
+            "title": "Technology and art",
+            "paragraphs": [
+              "React manages page state, microphone access, pausing, leaderboard, and local progress. Phaser Arcade Physics handles movement, collision, enemy patrols, and streamed terrain. Cloudflare Pages Functions and D1 provide run tickets, score validation, and the anonymous leaderboard.",
+              "The moonlit paper-cut forest, runner, enemies, mist, obstacles, and particles are built from procedural graphics. This keeps loading light and gives each act a distinct tone within one visual language."
+            ]
+          },
+          {
+            "title": "AI-assisted development",
+            "paragraphs": [
+              "ChatGPT, OpenAI Codex, and GPT assisted with prototyping, code collaboration, and documentation. Product goals, level tradeoffs, final review, deployment, and responsibility for published content remain with the project maintainer.",
+              "Disclosing AI assistance does not make generated material the product value. SoundLeap's value comes from an original playable mechanic, tuned level data, collision rules, score validation, and ongoing maintenance."
+            ]
+          },
+          {
+            "title": "Feedback is open",
+            "paragraphs": [
+              "The source code is publicly hosted on GitHub. Device compatibility, accessibility, level defects, and privacy concerns can be reported through repository issues with browser, operating system, and reproduction steps."
+            ],
+            "links": [
+              {
+                "label": "View the SoundLeap GitHub repository",
+                "url": "https://github.com/CheshireJCat/SoundLeap"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "privacy",
+      "path": "/privacy/",
+      "zh-CN": {
+        "category": "隐私说明",
+        "title": "你的声音与数据如何被处理",
+        "description": "声跃奇境隐私说明：麦克风本地分析、浏览器本地存储、匿名排行榜、广告与第三方服务。",
+        "intro": "这份说明以游戏当前实际行为为准，帮助玩家理解麦克风、本地进度和排行榜数据分别在哪里处理。最后更新：2026 年 7 月 27 日。",
+        "readingTime": "约 5 分钟",
+        "sections": [
+          {
+            "title": "麦克风与声音",
+            "paragraphs": [
+              "麦克风权限仅在玩家主动开始游戏后请求。音频通过浏览器 Web Audio API 在设备本地计算音量，原始录音不会上传、保存或加入排行榜请求。游戏不执行语音识别，也不分析玩家说出的内容。",
+              "玩家可以拒绝或撤销麦克风权限，并继续使用空格键或触摸操作。离开游戏页面后，浏览器音频轨道会停止。"
+            ]
+          },
+          {
+            "title": "浏览器本地数据",
+            "paragraphs": [
+              "游戏使用 localStorage 保存剧情关卡的解锁与完成状态，以及匿名设备标识、玩家名称、本机最高分和同步状态。这些数据用于恢复进度，不会自动同步到其他设备。",
+              "玩家可以通过浏览器的站点数据设置删除本地记录。删除后，剧情进度与本机档案无法恢复，但已经提交到公共排行榜的记录不会自动删除。"
+            ]
+          },
+          {
+            "title": "公共排行榜",
+            "paragraphs": [
+              "提交无尽成绩时，服务器接收匿名设备标识、玩家选择的显示名称、经过编码的计分事件与成绩。数据库保存显示名称、最高分、到达进度以及创建和更新时间。",
+              "请勿在玩家名称中填写真实姓名、邮箱、电话或其他敏感信息。如需申请删除排行榜记录，可通过联系页面提交设备与记录线索。"
+            ]
+          },
+          {
+            "title": "广告与第三方服务",
+            "paragraphs": [
+              "网站当前通过 Google AdSense 进行站点审核，游戏页面不加载普通展示广告。若内容页面未来启用广告，Google 及其合作伙伴可能依据同意状态使用 Cookie 或类似技术完成广告投放、频次控制和效果衡量。",
+              "托管与接口由 Cloudflare 提供，访问请求可能产生保障安全与运行所需的网络日志。隐私实践发生重要变化时，本页面会更新日期与说明。"
+            ],
+            "links": [
+              {
+                "label": "了解 Google 如何使用网站或应用中的信息",
+                "url": "https://policies.google.com/technologies/partner-sites"
+              },
+              { "label": "联系项目维护者", "url": "/contact/" }
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "Privacy notice",
+        "title": "How your voice and data are handled",
+        "description": "SoundLeap privacy notice covering local microphone analysis, browser storage, the anonymous leaderboard, advertising, and third-party services.",
+        "intro": "This notice describes the game's current behavior so players can understand where microphone, local progress, and leaderboard data are processed. Last updated: July 27, 2026.",
+        "readingTime": "About 5 minutes",
+        "sections": [
+          {
+            "title": "Microphone and sound",
+            "paragraphs": [
+              "Microphone permission is requested only after the player intentionally begins a game. Audio volume is calculated locally through the browser's Web Audio API. Raw recordings are never uploaded, saved, or included in leaderboard requests. The game performs no speech recognition.",
+              "Players may decline or revoke permission and continue with Space or touch controls. Browser audio tracks stop after leaving the game page."
+            ]
+          },
+          {
+            "title": "Local browser data",
+            "paragraphs": [
+              "The game uses localStorage for campaign unlocks and completion, plus an anonymous device identifier, player name, local best score, and sync state. This restores progress in the current browser and does not automatically sync elsewhere.",
+              "Players can remove local records through browser site-data settings. Campaign progress and the local profile cannot be recovered afterward, while an already submitted public leaderboard result is not automatically removed."
+            ]
+          },
+          {
+            "title": "Public leaderboard",
+            "paragraphs": [
+              "Submitting an endless result sends an anonymous device identifier, the chosen display name, encoded scoring events, and the resulting score. The database stores display name, best score, reached progress, and creation and update times.",
+              "Do not put a real name, email address, phone number, or sensitive information in the player name. A leaderboard deletion request can be made through the contact page with available device and record details."
+            ]
+          },
+          {
+            "title": "Advertising and third parties",
+            "paragraphs": [
+              "The site is currently undergoing Google AdSense review, and the game route does not load ordinary display advertising. If content pages enable ads later, Google and its partners may use cookies or similar technologies according to consent choices for delivery, frequency control, and measurement.",
+              "Cloudflare provides hosting and APIs, and access requests may create network logs needed for security and operation. Material changes to these practices will update this page and its date."
+            ],
+            "links": [
+              {
+                "label": "How Google uses information from sites or apps",
+                "url": "https://policies.google.com/technologies/partner-sites"
+              },
+              { "label": "Contact the project maintainer", "url": "/contact/" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "contact",
+      "path": "/contact/",
+      "zh-CN": {
+        "category": "联系与反馈",
+        "title": "把问题说清楚，我们会沿着回声找到它",
+        "description": "提交声跃奇境的设备兼容、关卡异常、排行榜、隐私与无障碍反馈。",
+        "intro": "SoundLeap 是持续维护的独立项目。公开技术问题建议使用 GitHub Issue，这样复现步骤与修复进度可以被完整追踪。",
+        "readingTime": "约 2 分钟",
+        "sections": [
+          {
+            "title": "提交游戏问题",
+            "paragraphs": [
+              "请描述使用的设备、操作系统、浏览器版本、输入方式，以及问题发生在哪一幕。若问题与声音控制有关，请说明音量条是否移动、麦克风权限状态和是否存在外放音乐。",
+              "排行榜问题请提供大致提交时间、显示名称和错误提示，但不要公开发送匿名设备标识、Cookie 或其他浏览器私密数据。"
+            ],
+            "bullets": [
+              "兼容问题：设备、系统与浏览器版本。",
+              "关卡问题：幕名、障碍位置与复现操作。",
+              "隐私请求：需要处理的记录类型与可验证线索。"
+            ]
+          },
+          {
+            "title": "公开渠道",
+            "paragraphs": [
+              "GitHub Issue 适合报告可复现缺陷、提出无障碍建议或讨论玩法改进。提交前可以先搜索已有 Issue，避免同一问题被拆成多条记录。"
+            ],
+            "links": [
+              {
+                "label": "创建 GitHub Issue",
+                "url": "https://github.com/CheshireJCat/SoundLeap/issues/new"
+              },
+              {
+                "label": "查看现有 Issues",
+                "url": "https://github.com/CheshireJCat/SoundLeap/issues"
+              }
+            ]
+          },
+          {
+            "title": "响应边界",
+            "paragraphs": [
+              "这是免费独立项目，无法承诺即时回复或为所有设备提供兼容修复。能够稳定复现、包含必要环境信息且涉及核心玩法或数据安全的问题会被优先处理。"
+            ]
+          }
+        ]
+      },
+      "en": {
+        "category": "Contact and feedback",
+        "title": "Describe the problem and we will follow its echo",
+        "description": "Report SoundLeap device compatibility, level, leaderboard, privacy, and accessibility feedback.",
+        "intro": "SoundLeap is an actively maintained independent project. Public technical reports work best as GitHub issues so reproduction steps and progress remain traceable.",
+        "readingTime": "About 2 minutes",
+        "sections": [
+          {
+            "title": "Report a game problem",
+            "paragraphs": [
+              "Include device, operating system, browser version, input method, and the act where the issue occurred. For voice control, note whether the volume meter moved, the microphone permission state, and whether speakers were playing audio.",
+              "For leaderboard problems, include approximate submission time, display name, and the visible error. Do not post an anonymous device identifier, cookies, or other private browser data publicly."
+            ],
+            "bullets": [
+              "Compatibility: device, system, and browser version.",
+              "Level defect: act, obstacle location, and reproduction actions.",
+              "Privacy request: record type and verifiable context."
+            ]
+          },
+          {
+            "title": "Public channels",
+            "paragraphs": [
+              "GitHub issues are suitable for reproducible defects, accessibility suggestions, and gameplay improvements. Search existing issues before posting to keep one problem in one thread."
+            ],
+            "links": [
+              {
+                "label": "Create a GitHub issue",
+                "url": "https://github.com/CheshireJCat/SoundLeap/issues/new"
+              },
+              {
+                "label": "Browse existing issues",
+                "url": "https://github.com/CheshireJCat/SoundLeap/issues"
+              }
+            ]
+          },
+          {
+            "title": "Response boundaries",
+            "paragraphs": [
+              "This is a free independent project and cannot promise immediate replies or a compatibility fix for every device. Reproducible reports with necessary environment details that affect core play or data safety receive priority."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
